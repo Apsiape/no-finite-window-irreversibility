@@ -1,0 +1,245 @@
+\section{Setting and assumptions}\label{sec:setting}
+
+\begin{assumption}[Exact stationary observations]\label{ass:common}
+The hidden process $X$ is a time-homogeneous stationary Markov chain.
+The observed process is $Y_t=f(X_t)$ for a deterministic map into a
+finite alphabet. A realization of a record must reproduce its entire
+stationary law. The state space is finite. We retain only states of
+positive stationary probability $\pi_i$. We allow reducible chains and
+real transition parameters.
+\end{assumption}
+
+Thus a record means a probability law. A finite data set would introduce
+a separate estimation problem. We use row probabilities, column functions
+and natural logarithms unless a base is shown. We write
+$\|v\|_1=\sum_i|v_i|$, $\|v\|_2^2=\sum_i|v_i|^2$ and
+$\|v\|_\infty=\max_i |v_i|$.
+
+\begin{definition}[Costs]\label{def:cost}
+We use $\KL{P}{Q}=\int\log(\diff P/\diff Q)\,\diff P$ when $P\ll Q$
+and infinity otherwise. We write $\bin{x}{y}$ for its Bernoulli version
+and set $j(x,y)=(x-y)\log(x/y)$ for positive masses. An absent pair
+has $j(0,0)=0$ and a one-sided pair has infinite cost. A zero numerator
+contributes zero to a directed relative entropy sum.
+\end{definition}
+
+\begin{lemma}[Comparison of experiments]\label{lem:info}
+Applying the same randomized observation to both laws decreases relative
+entropy weakly. For an event of probabilities $x,y$ and a bounded score
+$T$, respectively, one has
+\begin{align}
+ \KL{P}{Q}&\ge \bin{x}{y}\ge x\log(1/y)-\log 2,\label{eq:binary}\\
+ \KL{P}{Q}&\ge \E_P T-\log\E_Q\exp T
+ \ge \E_P T-\E_Q(\exp T-1).\label{eq:var}
+\end{align}
+For finite distributions, $\|P-Q\|_1^2\le2\KL{P}{Q}$.
+\end{lemma}
+\begin{proof}
+Appending an observation with the same conditional law leaves the
+likelihood ratio unchanged. Conditioning that ratio under $Q$ on the
+observation and applying Jensen's inequality to $u\log u$ proves the
+first assertion. The entropy of a bit is at most $\log 2$. Subtracting
+the divergence from the probability proportional to $\exp(T)\,\diff Q$
+gives the variational bound, followed by $\log z\le z-1$.
+For the last inequality take the event $P_i\ge Q_i$. Its probability
+difference is half the norm, and the second derivative of $\bin{x}{y}$
+in $x$ is $1/[x(1-x)]\ge4$. Endpoints follow by limits.
+\end{proof}
+
+\subsection{Discrete time with a choice of reversal}
+
+\begin{assumption}[Stationary displays]\label{ass:dt}
+Time is discrete. A lift, that is, a hidden model together with its
+reversal, consists of a realization with row transition matrix $K$
+and an involution $\theta$ of its states (a permutation equal to its
+own inverse) satisfying $f\theta=f$. Fixed points are allowed. Reversing a path reverses the
+order of its states and applies $\theta$ to each. The prescribed display
+law has a finite realization.
+\end{assumption}
+
+\begin{definition}[Snapshot and rate]\label{def:lift}
+Let $\nu_i=\pi_{\theta i}$, $F_{ij}=\pi_i K_{ij}$,
+$F^\dagger_{ij}=F_{\theta j,\theta i}$ and
+$K^\dagger_{ij}=F^\dagger_{ij}/\nu_i$. Define
+\[
+ \scost=\KL{\pi}{\nu},\qquad
+ \sigma=\sum_i\pi_i\KL{K_{i\cdot}}{K^\dagger_{i\cdot}},\qquad
+ V_A(P)=\inf_{H:\,P(H)=P,\ \scost_H\le A}\sigma_H \quad (0\le A<\infty).
+\]
+Here $P(H)$ is the entire output law of a lift $H$. We use $+\infty$
+for an empty infimum, omit $P$ when fixed and put $V_\infty=\inf_{j\ge1}V_j$.
+Every occupied finite lift has finite $\scost$, so $V_\infty$ removes
+the constraint. The costs are in nats for $\scost$ and nats per
+transition for $\sigma$.
+
+Let $P_n$ be the distribution of a word of $n$ readings on the
+alphabet $\mathcal Y$ and let $P_n^\rev(w)=P_n(w^\rev)$, where
+$w^\rev$ reverses the order of the letters. We write
+$d_n=\KL{P_n}{P_n^\rev}$. The display is reversible if $P_n=P_n^\rev$
+for every $n$.
+For $m\ge1$ let
+\[
+ D_m=d_{m+1}=\KL{\mathcal L(Y_0,\ldots,Y_m)}{\mathcal L(Y_m,\ldots,Y_0)},
+ \qquad B=\sup_{m\ge1}D_m/m .
+\]
+The subscript of $D_m$ counts transitions. That of $d_n$ counts readings.
+\end{definition}
+
+\begin{proposition}[Total divergence and convexity]\label{prop:total}
+Under Assumptions~\ref{ass:common} and~\ref{ass:dt} the hidden path
+divergence on $m$ transitions is $\scost+m\sigma$. In particular
+\[
+ \KL{F}{F^\dagger}=\scost+\sigma,\qquad
+ D_m\le A+mV_A,\qquad B\le V_0 .
+\]
+Moreover $\limsup_{n\to\infty} d_n/n\le V_\infty\le V_A$.
+The extended-valued function $A\mapsto V_A$ is nonincreasing and convex.
+A reversible display has $V_0=0$.
+\end{proposition}
+\begin{proof}
+The row and column sums of $F^\dagger$ are $\nu$, so $K^\dagger$
+is stochastic with stationary row $\nu$. The reversed path starts
+with $\nu$ and evolves by $K^\dagger$, as
+is seen by multiplying its transition probabilities. Taking expectations
+of the initial and transition log ratios proves the identity. Observing
+$f$ gives the stated bounds by \Lref{lem:info}. For each lift, divide by the number
+of readings and take the upper limit before taking the infimum. This
+removes its finite snapshot term. More budget enlarges
+the admissible class. A disjoint union of two lifts with mixing
+probabilities $\lambda,1-\lambda$ and componentwise reversal realizes
+the same record. Both costs average because component weights cancel in
+the ratios. Approximating the infima proves convexity. For a reversible
+record use equal copies of the original chain and its stationary reverse,
+this time taking $\theta$ to exchange the copies state by state. The
+snapshot and all reversed path laws then agree with their forward laws.
+\end{proof}
+
+\begin{definition}[Scores and their constants]\label{def:cal}
+For $N,m\ge1$, a payoff $\varphi:\mathcal Y^m\to\mathbb Q$ and a
+price $\lambda\in\mathbb Q_{>0}$, set
+\begin{equation}\label{eq:gamma}
+ \Gamma_N(\varphi,\lambda)=
+ \sup_{|H|\le N}\{\langle\varphi,P_m(H)\rangle-\lambda\scost_H-\sigma_H\},
+ \qquad
+ \langle\varphi,P_m\rangle=\sum_{w\in\mathcal Y^m}\varphi(w)P_m(w).
+\end{equation}
+Here $|H|$ counts occupied states. The supremum includes all lifts
+on this alphabet, regardless of their output law. A constant output
+gives a finite candidate, and the score is bounded by $\max\varphi$.
+\end{definition}
+
+\begin{definition}[Persistent motion]\label{def:triangle}
+The positions are in $\mathbb Z/3\mathbb Z$. A hidden sign has probabilities
+$p,q=1-p$ with $1/2<p<1$. The initial position is uniform independently
+of the sign. With probability $1-\eps$ the chain moves by its sign and
+keeps it. Otherwise it draws both coordinates anew from the initial law,
+independently of the past. Decisions to refresh are independent, with
+$0<\eps<1$. Only the position is displayed. We set
+\begin{equation}\label{eq:budget}
+ J=j(p,q),\quad L=\log(1/\eps),\quad
+ a(A)=\max\{u\in[q,p]:j(u,q)\le A\},\qquad w=p-a(A).
+\end{equation}
+\end{definition}
+
+\subsection{Continuous time with even states}
+
+\begin{assumption}[Binary sensor]\label{ass:ct}
+Time is continuous, $f$ takes values $+,-$ and reversal fixes every hidden
+state. A row generator $Q$ has nonnegative off-diagonal rates and zero row
+sums. We observe right-continuous paths, with the right-continuous
+modification understood after reversal. There is no common upper bound
+on rates across competitors.
+\end{assumption}
+
+\begin{definition}[State limit and switching hazards]\label{def:sensor}
+Write $F_{ij}=\pi_i Q_{ij}$ for $i\ne j$ and set
+\[
+ \sigma=\sum_{i<j}j(F_{ij},F_{ji}),\qquad
+ C_n(P)=\inf_{|X|\le n}\sigma,\qquad C_\infty(P)=\inf_n C_n(P).
+\]
+The first infimum is over realizations of $P$ on at most $n$ occupied
+states, with empty infimum $+\infty$. Let $D_z$ be the diagonal projector
+on sign $z$. The matrix of switches is
+$C=D_+QD_-+D_-QD_+$, and $g=C\one$ is the switching hazard.
+The survival probability from a stationary time is
+$H(t)=\Prob(Y_u=Y_0\text{ for all }0\le u\le t)$.
+\end{definition}
+
+\begin{table}[!t]\centering\small
+\caption{Notation. The state count and the snapshot budget index different
+optimization problems.}\label{tab:notation}
+\begin{tabular}{@{}P{.23\linewidth}P{.49\linewidth}P{.2\linewidth}@{}}
+\toprule
+Symbol & Meaning & Defined in\\\midrule
+$X,Y,\pi,f$ & Hidden and observed processes, stationary row, observation & Assumption~\ref{ass:common}\\
+$j,d,D$ & Paired flux charge, binary and general relative entropy & \ref{def:cost}\\
+$\theta,\nu,\scost$ & Reversal, reversed stationary row and snapshot divergence & \ref{def:lift}\\
+$F,F^\dagger,K^\dagger$ & Edge law, reversed edge law and reversed transition matrix & \ref{def:lift}\\
+$V_A,d_n,D_m,B$ & Least rate, divergences by readings and steps, largest divergence per step & \ref{def:lift}\\
+$\varphi,\lambda,\Gamma_N$ & Word payoff, price of snapshot asymmetry and score constant & \ref{def:cal}\\
+$\eps,p,J,w$ & Refresh probability, plus weight, threshold and excess plus mass & \ref{def:triangle}\\
+$C,g,H$ & Switch matrix, hazard and survival probability & \ref{def:sensor}\\
+$C_n,C_\infty$ & Continuous-time costs with and without a finite size limit & \ref{def:sensor}\\
+$S,s,\mu,U$ & Sensor parameters and four-rate minimum & \ref{def:four}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Path divergence and killing]\label{lem:ct}
+Under Assumptions~\ref{ass:common} and~\ref{ass:ct} the divergence of
+a hidden path of duration $t>0$ from its reversal equals $t\sigma$.
+Moreover
+\[
+ H(t)=\pi e^{t(Q-C)}\one,\qquad
+ -H'(0)=\pi g,\qquad H''(0)=\pi Cg .
+\]
+\end{lemma}
+\begin{proof}
+The holding factors cancel in the path likelihood ratio. The ratio of
+endpoint weights telescopes into the jump factors $F_{ij}/F_{ji}$.
+The expected multiplicity of each jump is $tF_{ij}$. With a one-sided jump the forward law gives positive
+probability to an event whose reversal is impossible. Killing at a switch removes precisely the indicated
+off-diagonal rates while retaining the original diagonals. Differentiation
+uses $\pi Q=0$ and $Q\one=0$.
+\end{proof}
+
+\begin{definition}[Four-rate records]\label{def:four}
+For $a,b,c,d>0$ let $P(a,b,c,d)$ be the stationary display of
+\[
+ Q=\begin{pmatrix}T&M\\M&T\end{pmatrix},\quad
+ T=\begin{pmatrix}-a-c&a\\ b&-b-d\end{pmatrix},\qquad
+ M=\begin{pmatrix}0&c\\d&0\end{pmatrix}.
+\]
+Rows are grouped by sign. The conditional probabilities within either
+sign are $(b+d,a+c)/S$, and the signs have equal mass. We use the
+observables of \cite[Eqs.~(1)--(5)]{DS},
+\[
+ S=a+b+c+d,\qquad s=\sqrt{cd},\qquad \mu=(ad+bc+2cd)/S.
+\]
+In the regime $\mu>s$ define
+\begin{gather}
+ h=S/2,\qquad \Delta=\sqrt{\mu^2-s^2},\quad
+ c_0=\mu-\Delta,\quad d_0=\mu+\Delta,\quad
+ a_0=h-c_0,\quad b_0=h-d_0,\label{eq:canonical}\\
+ R_0=\frac{d_0a_0}{c_0b_0},\qquad U=\Delta\log R_0 .
+ \label{eq:U}
+\end{gather}
+We write $P_b=P(2+b,b,1,3)$ for $0<b\le2^{-8}$.
+\end{definition}
+
+\begin{lemma}[Canonical parameters]\label{lem:canonical}
+For the four positive rates with $\mu>s$, $h>d_0$ and $R_0>1$.
+The parameters in \eqref{eq:canonical} are the rates of
+\cite[Eq.~(10), (S6.2)]{DS}. They have the original $(S,s,\mu)$,
+uniform weights and cost $U$, which agrees with \cite[Eq.~(11)]{DS}
+in natural units.
+\end{lemma}
+\begin{proof}
+We have $S^2-2S\mu=(a+b)^2+2ac+2bd+(c-d)^2>0$ and
+$(h-\mu)^2-\Delta^2=(a+c-b-d)^2/4+ab>0$, as in \cite[(S6.3), (S3.1)]{DS}.
+Thus $h>\mu+\Delta$.
+Use $c_0d_0=s^2$ and $a_0+c_0=b_0+d_0=h$ to verify the parameters
+and weights. The current on each edge of the oriented four-cycle is
+$\Delta/2$ and its rate product ratio is $R_0^2$. Finally,
+$R_0=(S\mu-2s^2+S\Delta)/(S\mu-2s^2-S\Delta)$.
+\end{proof}

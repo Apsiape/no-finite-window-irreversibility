@@ -1,0 +1,196 @@
+\section{Linear word scores recover the full-law infimum}\label{sec:formula}
+
+The score in \eqref{eq:formula} involves no fitting of a hidden
+chain to $P$. Its constant is computed over all output laws. For
+example, on an alphabet containing $0$ and $1$, the score that pays
+one for the word $01$ and zero otherwise has constant $1/2$ for $N\ge2$
+at every price. Stationarity gives $\Prob(Y_1=1)=\Prob(Y_0=1)$, hence
+$\Prob(01)\le\min\{\Prob(Y_0=0),\Prob(Y_1=1)\}\le1/2$. Alternation
+attains the bound at zero cost. For $N=1$ the constant is zero.
+
+A linear test cannot distinguish a set from its closed convex hull.
+The issue is therefore whether convexification or closure would let us
+use an infinite mechanism. The compactness lemma handles states of
+vanishing mass. The finite mixture lemma then uses long-run frequencies
+of the target to reduce the problem to finite dimension. Finally we
+separate in finitely many word coordinates and pass to rational scores.
+
+\begin{lemma}[Compact parameters and lower semicontinuity]\label{lem:compact}
+At fixed size bound $N$ the parameters of the lifts admit a compact
+extension on which word laws are continuous and both costs are
+nonnegative and lower semicontinuous. Every point with finite costs
+reduces to an occupied lift of the same law and costs.
+\end{lemma}
+\begin{proof}
+There are finitely many choices of size, observation and compatible
+involution. For each, allow zeros in $\pi$ and use a pair of stochastic
+matrices $K,R$ satisfying
+\[
+ \pi K=\pi,\qquad
+ \pi_{\theta i}R_{ij}=\pi_{\theta j}K_{\theta j,\theta i}.
+\]
+These equations cut out a compact subset of a product of simplexes.
+Word probabilities are polynomials in $\pi,K$. Use $R$ for the
+reversed kernel and assign a row of zero initial weight zero cost.
+For $x,y\ge0$ the extended scalar divergence is
+\begin{equation}\label{eq:tangent}
+ b(x,y)=x\log(x/y)-x+y
+       =\sup_{t\in\mathbb Q_{>0}}\{x\log t+(1-t)y\}.
+\end{equation}
+For positive arguments maximize over real $t$ at $x/y$ and use
+density. At zeros take the corresponding limits, including
+$b(0,0)=0$. The term at $t=1$ gives nonnegativity. Summing over
+probability rows gives relative entropy and proves lower semicontinuity.
+Multiplication by the initial weight preserves this property at zero
+weight by nonnegativity, and elsewhere by continuity of the weight.
+
+At finite snapshot cost, zero weights come in mirror pairs or fixed
+points. Stationarity prevents occupied states from entering them.
+The equations for $R$ imply the same restriction on the reverse.
+Deleting the null states therefore leaves all quantities unchanged.
+\end{proof}
+
+\begin{definition}[Mixtures at a fixed component size]\label{def:hull}
+Use one coordinate for the probability of every finite word and two
+more for the costs. In the topology of coordinatewise convergence set
+\[
+ \mathcal C_N=\overline{\operatorname{conv}}
+ \{(P(H),\scost_H+u,\sigma_H+v):
+     |H|\le N,\ \scost_H,\sigma_H<\infty,\ u,v\ge0\}.
+\]
+Let $B_N(P,A)$ be the least $S\ge0$ with $(P,A,S)\in\mathcal C_N$,
+or $+\infty$ if there is none. A nonempty section is closed and
+bounded below, hence contains its least element.
+\end{definition}
+
+\begin{lemma}[Barycentres in finite dimension]\label{lem:bary}
+If an integrable random vector takes values almost surely in a set of
+affine dimension $d<\infty$, its expectation is a convex combination
+of at most $d+1$ elements of the set.
+\end{lemma}
+\begin{proof}
+Separation puts the mean in the closed convex hull. At a relative
+interior point place a small surrounding simplex in this hull.
+Approximating its vertices by points of the ordinary convex hull
+preserves strict containment, giving a finite combination. At a
+relative boundary point take a supporting hyperplane in the affine
+span. Its nonnegative slack has expectation zero, so the vector
+belongs to that hyperplane almost surely. Continue in lower dimension,
+ending at a point if necessary. If more than $d+1$ terms remain,
+an affine dependence permits varying their weights while preserving
+the mean and the sum. Stop at the first zero weight and repeat.
+\end{proof}
+
+\begin{lemma}[Finite mixtures at the target]\label{lem:hull}
+Let $P$ have a finite realization and let $s$ be the number of distinct
+visible ergodic laws of its occupied closed classes. For finite $A,S$,
+$(P,A,S)\in\mathcal C_N$ if and only if a stationary mixture of at
+most $s+2$ lifts, each of size at most $N$, has law $P$ and average
+costs at most $A,S$.
+\end{lemma}
+\begin{proof}
+A finite mixture gives a point in the hull, using slack for any
+unused budget. Conversely there are countably many coordinates, so
+take a sequence of finite convex combinations tending to the specified
+point. Regard the weights, ignoring slack, as probability measures
+on the compact metric space in \Lref{lem:compact}. Extract a weakly
+convergent subsequence with limit $\xi$. By continuity of each word
+probability and lower semicontinuity of the nonnegative costs,
+\[
+ \int P(H)\,d\xi=P,\qquad
+ \int\scost_H\,d\xi\le A,\qquad \int\sigma_H\,d\xi\le S .
+\]
+Both costs are finite almost surely. We can hence use actual occupied
+lifts for these points.
+
+Write $P^1,\ldots,P^s$ for the target class laws. We use three
+standard facts. First, a finite stationary chain without null states
+is the mixture, weighted by class masses, of stationary chains on its
+closed irreducible classes, and the output of each is ergodic, also
+for a periodic class. Second, the list $P^1,\ldots,P^s$ does not depend
+on the chosen finite realization of $P$, by uniqueness of the ergodic
+decomposition of a stationary law. Third, every cylinder probability
+is continuous in the parameters, so by a monotone class argument
+the mass that $P(H)$ gives to any Borel set of paths is a Borel
+function of $H$. Hence
+$\int P(H)\,d\xi$ is a probability on paths. It agrees with $P$ on
+cylinders and therefore equals $P$ as a path law.
+
+Let $E$ be the event that the empirical frequencies of all finite
+words converge, with limiting vector one of $P^1,\ldots,P^s$. It is
+Borel, and by the first fact and the ergodic theorem it has
+probability one under $P$. By the third fact it has probability one
+for $\xi$-almost every component law. Within each such component every
+positive-mass class must itself produce one of the listed vectors,
+again by the ergodic theorem. Thus $P(H)$ belongs almost surely to
+the convex hull of the $s$ laws.
+
+The law coordinates now have affine dimension at most $s-1$. On their
+span finitely many word coordinates suffice to separate points, since
+all word coordinates together do. Include the two integrable costs
+and apply \Lref{lem:bary} in dimension at most $s+1$ to actual
+finite-cost triples. This gives the claimed mixture. Its disjoint
+union with componentwise reversal realizes both average costs exactly,
+since the mixing weight cancels from each likelihood ratio.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[card] (h) at (0,1.6) {Limit of mixtures\\size $\le N$ per lift};
+\node[card] (l) at (7,1.6) {Class laws of the target\\$P^1,\ldots,P^s$};
+\node[card,fill=sea!6] (d) at (7,-.25) {Law and two costs\\dimension $\le s+1$};
+\node[card,fill=sea!6] (g) at (0,-.25) {Finite realization\\at most $(s+2)N$ states};
+\draw[flow] (h)--node[above,note] {frequencies}(l);
+\draw[flow] (l)--(d);
+\draw[flow] (d)--node[below,note] {mixture}(g);
+\end{tikzpicture}
+\caption{The target supplies a finite list of possible frequency vectors.
+The mixture may have more than $N$ states in total.}\label{fig:hull}
+\end{figure}
+
+\begin{proposition}[Separation at fixed size]\label{prop:separate}
+The inner supremum in \eqref{eq:formula} is $B_N(P,A)$, including
+at $A=0$ and when the section is empty.
+\end{proposition}
+\begin{proof}
+Each score inequality holds on the generating triples by
+\eqref{eq:gamma}, hence by linearity and continuity on their closed
+convex hull. This bounds the supremum above by $B_N$. It is
+nonnegative by taking the zero payoff and prices decreasing to zero,
+since a constant lift has both costs zero.
+
+For $0\le S<B_N$ the point $(P,A,S)$ lies outside the closed hull.
+An open cylinder about it misses the hull. Project onto those finitely
+many coordinates and both costs. The projected point lies outside
+the closure of the projection, so strict finite-dimensional separation
+gives
+\[
+ \langle g,P_m\rangle-\alpha' A-\beta S
+ >
+ \sup_{(Q,b,c)\in\mathcal C_N}
+   \{\langle g,Q_m\rangle-\alpha'b-\beta c\}.
+\]
+Here a coefficient on a shorter word is added to all its completions
+at a common length $m$. Marginal consistency holds throughout the hull.
+Upward closure forces $\alpha',\beta\ge0$. Increase either zero
+coefficient slightly. This cannot increase the right side, while
+the finite left side changes continuously, preserving a strict gap.
+
+Divide by $\beta>0$. Approximate $\alpha'/\beta$ from above by a
+positive rational $\lambda$ and $g/\beta$ in sup norm by a rational
+payoff $\varphi$. Increasing the price can only decrease the right
+side. The change in each expectation is bounded by the sup norm
+error. Sufficiently small changes preserve the gap. The new supremum
+on the right equals $\Gamma_N(\varphi,\lambda)$ because the functional
+is continuous, linear and decreasing in both costs. The resulting
+test exceeds $S$. This works for every such $S$, including arbitrarily
+large ones if $B_N=+\infty$.
+\end{proof}
+
+\begin{proof}[Proof of the identity in \Tref{th:formula}]
+By \Lref{lem:hull}, each finite $B_N$ is attained by a legal finite
+lift, so $B_N\ge V_A$. Conversely every finite-cost lift of $P$
+with $\scost\le A$ is available as a single component for some $N$.
+Taking the infimum gives equality. Apply \Pref{prop:separate}.
+We establish the effective statement about constants next.
+\end{proof}

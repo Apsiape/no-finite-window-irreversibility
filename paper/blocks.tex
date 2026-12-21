@@ -1,0 +1,180 @@
+\section{Agreement of adjacent blocks constrains the hidden rate}\label{sec:blocks}
+
+Under Assumptions~\ref{ass:common} and~\ref{ass:dt}, the
+relative entropy of a window gives one constraint on $\scost+k\sigma$.
+To obtain a second constraint we use the same window twice, once on
+each side of a fixed reading. The relevant observation is how accurately
+one block predicts the label of the other. The proof constructs two
+auxiliary labels at the hidden state. It then asks how much of their
+joint mass can have the correct relation under reversal.
+
+\begin{definition}[Adjacent labels]\label{def:block}
+Fix $k\ge1$ and apply the same function to the two forward-ordered
+blocks
+\[
+ (Y_{-k},\ldots,Y_0),\qquad (Y_0,\ldots,Y_k).
+\]
+Its finite label set is $\labelset$, and reversing a block must send its
+label $z$ to $Rz$ for an involution $R$ of $\labelset$. Call the two
+labels $Z_-,Z_+$, their common law $\rho$ and their probability of
+disagreement $\delta$. The reflected law is $R_*\rho(z)=\rho(Rz)$. The whole block is one possible label. On a group of positions
+one can also use the ordered list of increments.
+\end{definition}
+
+\begin{definition}[Retained label masses]\label{def:retain}
+For a subdistribution $0\le x_z\le\rho_z$ define
+\begin{align*}
+ I_R(x)&=\sum_z x_z\log(x_z/x_{Rz}),\\
+ \Psi_\rho(s)&=\min_{\sum_z x_z=1-s} I_R(x),\qquad
+ s_\rho(A)=\min\{s\in[0,1]:\Psi_\rho(s)\le A\}.
+\end{align*}
+The minimum in $\Psi_\rho$ includes the stated coordinate caps. The
+minima exist by compactness and lower semicontinuity, since each
+two-element orbit contributes $j$ and $x=0$ is available at $s=1$.
+For $0\le s\le1$ set
+\[
+ T_\delta(s)=
+ \begin{cases}
+ 0,&s\le2\delta,\\
+ (s-2\delta)\log((s-\delta)/\delta),&s>2\delta .
+ \end{cases}
+\]
+At $\delta=0$ use $T_0(s)=+\infty$ for $s>0$.
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[card] (x) at (0,1.55) {hidden state $X_0=i$};
+\node[card] (g) at (-3.35,0) {past label $Z_-$\\law $g_i$};
+\node[card] (h) at (3.35,0) {future label $Z_+$\\law $h_i$};
+\draw[flow] (x)--(g);
+\draw[flow] (x)--(h);
+\node[note] at (0,-.02) {$\Prob(Z_-\ne Z_+)=\delta$};
+\draw[pair] (-5,-1.22)--(5,-1.22);
+\foreach \i in {-5,-4,...,5} \fill[ink] (\i,-1.22) circle(1.7pt);
+\fill[rust] (0,-1.22) circle(3pt);
+\node[below,note] at (0,-1.28) {$Y_0$};
+\node[below,note] at (-5,-1.28) {$Y_{-k}$};
+\node[below,note] at (5,-1.28) {$Y_k$};
+\end{tikzpicture}
+\caption{The two blocks have one common reading. Conditional on the
+hidden state there, the labels are independent.}\label{fig:blocks}
+\end{figure}
+
+\begin{lemma}[One common ratio]\label{lem:clip}
+Sort the masses of each two-element orbit as $u\ge v$. For
+$t\ge1$ retain $v$ and $\min(u,tv)$, together with every fixed-point
+mass. At the resulting removal $s(t)$ the minimum is
+\[
+ s(t)=\sum_{\rm pairs}(u-tv)_+,\qquad
+ \Psi_\rho(s(t))=\sum_{\rm pairs}j(\min(u,tv),v).
+\]
+Here $x_+=\max(x,0)$. For $s\ge s(1)$ the minimum is zero. For
+$s<\sum_{v=0}u$ it is infinite. This evaluates $s_\rho(A)$ by one
+scalar search and $\Psi_\rho(0)=\KL{\rho}{R_*\rho}$.
+\end{lemma}
+\begin{proof}
+Minimize $I_R(x)-\lambda\sum_z x_z$ separately on orbits with
+$\lambda=\log t+1-1/t\ge0$. A fixed point can be retained in full.
+On a pair, if both retained entries are at most $v$, increasing both
+to $v$ cannot hurt. If one exceeds $v$, increasing the smaller one
+to $v$ decreases $j$ and weakly decreases the objective. For the
+remaining coordinate $y\ge v>0$ the derivative of $j(y,v)$ is
+$\log(y/v)+1-v/y$, strictly increasing from zero. This gives the stated
+minimizer. When $v=0$ only zero retained mass has finite cost.
+The choices vary continuously in $t$ through all intervening totals.
+At a fixed total the Lagrange term is constant. Beyond $s(1)$
+proportional thinning of a symmetric subdistribution keeps cost zero.
+\end{proof}
+
+\begin{lemma}[Two predictions at one state]\label{lem:pred}
+Let $g_i,h_i$ be the conditional probability rows of $Z_-,Z_+$ given
+$X_0=i$. With expectation over $\pi$,
+\[
+ \E(1-\|g_i\|_2^2)+\E(1-\|h_i\|_2^2)
+       =2\delta-\E\|g_i-h_i\|_2^2.
+\]
+For a lower bound invariant under $\rho\mapsto R_*\rho$ we may use
+$\E(1-\|g_i\|_2^2)\le\delta$, reversing the order of the process
+if necessary.
+\end{lemma}
+\begin{proof}
+By the Markov property and deterministic observation,
+$1-\delta=\E\langle g_i,h_i\rangle$. Expanding the square gives
+the identity. Ordinary time reversal of the stationary chain with the
+same $\theta$ exchanges the rows up to $R$. It preserves the snapshot
+term and every hidden path divergence, since reversing coordinate
+order in both laws commutes with the relabelling. The visible label law
+becomes $R_*\rho$ and disagreement is unchanged.
+\end{proof}
+
+\begin{theorem}[Adjacent-block bound]\label{th:block}
+For the labels of Definition~\ref{def:block} and every finite lift,
+\begin{equation}\label{eq:block}
+ \scost+k\sigma\ \ge\
+ \min_{s_\rho(\scost)\le s\le1}\{\Psi_\rho(s)+T_\delta(s)\}.
+\end{equation}
+In particular the same bound holds for $A+kV_A$ with lower endpoint
+$s_\rho(A)$. For perfectly repeating labels, finite rate requires
+$\scost\ge\KL{\rho}{R_*\rho}$.
+\end{theorem}
+\begin{proof}
+Use \Lref{lem:pred}, since the functions of the label law are invariant
+under $R$. At the initial state $i$ of a $k$-step path, generate
+independent auxiliary labels $a\sim g_i$ and $b\sim g_{\theta i}$,
+independently of the path given $i$. Perform exactly this experiment on
+the forward and reversed path measures. Under the forward law their
+table is
+\[
+ C_{ab}'=\sum_i\pi_i g_i(a)g_{\theta i}(b).
+\]
+Its row sums are $\rho$. Replacing $\pi$ by $\nu$ transposes the table
+by substituting $\theta i$ for $i$.
+
+Keep each cell $b=Ra$ separate, with forward mass $x_a=C'_{a,Ra}$.
+Its reverse mass is $x_{Ra}$. Combine all other cells into $M$ of
+common mass $s=1-\sum_a x_a$. This is already a test on a snapshot,
+so $\Psi_\rho(s)\le I_R(x)\le\scost$ and $s\ge s_\rho(\scost)$.
+
+Let $Z$ be the actual label of the path. Forward, $Z$ disagrees with
+$a$ with probability $\delta$. In reverse its conditional law at $i$
+is $R_*g_{\theta i}$, so disagreement with $Rb$ has probability
+$\sum_i\nu_i(1-\|g_{\theta i}\|_2^2)\le\delta$.
+On $M$ we have $a\ne Rb$. Conditional on $M$, the event $Z=a$ has
+probability at least $1-\delta/s$ forward and at most $\delta/s$
+in reverse. For $s>2\delta$, the Bernoulli divergence increases in
+the larger argument and decreases in the smaller. The chain rule thus
+adds at least
+\[
+ s\bin{1-\delta/s}{\delta/s}=T_\delta(s)
+\]
+to the table divergence. For other $s$ retain just the table test.
+The hidden divergence is $\scost+k\sigma$ by \Pref{prop:total}.
+If $\scost\le A$, enlarging the interval to $[s_\rho(A),1]$ can
+only reduce the right side. Taking infima proves the second assertion.
+At $\delta=0$ only $s=0$ permits finite cost.
+\end{proof}
+
+\begin{corollary}[Persistent labels]\label{cor:labels}
+For a fixed label law and $A<\KL{\rho}{R_*\rho}$, $s_\rho(A)>0$.
+As $\delta\downarrow0$ through positive disagreements,
+\[
+ A+kV_A\ \ge\ s_\rho(A)\log(1/\delta)-O(1),
+\]
+where the error is bounded independently of the lift and the label law.
+\end{corollary}
+\begin{proof}
+Positivity follows by attainment of the minimum. For $s>2\delta$
+use $s-\delta\ge s/2$ and $\log(s/2)\le0$ to get
+\[
+ T_\delta(s)\ge s\log(1/\delta)+s\log(s/2)-2\delta\log(1/\delta).
+\]
+The same lower estimate holds for $s\le2\delta$ with $0\log0=0$.
+The last two terms are bounded below by an absolute constant.
+Apply \Tref{th:block} and $\Psi_\rho\ge0$.
+\end{proof}
+
+A whole-word label gives $\Psi_\rho(0)=D_k$. A shorter label can be
+more useful when successive blocks share a reliably predicted quantity
+but almost never coincide as words. We use directions and vectors of
+directions below.

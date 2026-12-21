@@ -1,0 +1,148 @@
+\section{Widely spaced readings and all divergences can agree}\label{sec:shares}
+
+In \Tref{th:profile} the two laws can be distinguished by looking
+at a few readings far enough apart. We now prevent this as well.
+We encode each position in a group of ternary symbols, separating
+groups by a marker. An observer has to see the whole group to
+recover the position. The marker lets us apply \Tref{th:block}
+without conditioning the hidden chain.
+
+\begin{theorem}[Two simultaneous kinds of agreement]\label{th:joint}
+For each $k\ge1$, take $L\ge\max(k,2)$, $p_0=L+1$ and
+$B=(\log2)/4$. There is one law on $\{\#,0,1,2\}$ and a family of
+others with the same joint distributions at any $k$ distinct times
+and the same profile
+\[
+ d_n=\frac{B}{p_0}(n-2L)_+\qquad(n\ge1).
+\]
+The first law has $V_A=B/p_0$ at every allowance. For each fixed
+finite $A$ the others have unbounded finite $V_A$. The realizations
+can have rational probabilities. Their marker phase is periodic.
+\end{theorem}
+
+Unlike the laws of Theorems~\ref{th:windows} and~\ref{th:profile},
+these laws have no strictly positive generator, since two markers never
+occur in succession. Only the input generator used in the proof is
+strictly positive.
+
+\begin{definition}[Encoding a position]\label{def:shares}
+Use positions on the triangle with independent increments of law
+$(1/2,1/4,1/4)$, or the interleaving of Definition~\ref{def:interleave}
+with that marginal and $s=q+1$ streams, $q\ge1$. For each position $Y_i$
+independently conditional on the positions, draw a uniform tuple
+$(U_{i1},\ldots,U_{iL})$ in $(\mathbb Z/3\mathbb Z)^L$ with sum $Y_i$.
+Emit a marker followed by the tuple. Choose the phase at the origin
+uniformly among the $p_0$ possibilities, independently of the draws.
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.08cm]
+\foreach \a in {0,4,8}
+ \node[vertex,draw=rust,fill=rust!5] at (\a,0) {\#};
+\foreach \i in {1,2,3}{
+ \node[vertex] at (\i,0) {$u_{\i}$};
+ \node[vertex] at (4+\i,0) {$v_{\i}$};
+}
+\draw[pair] (.56,-.57)--(3.44,-.57);
+\draw[pair] (4.56,-.57)--(7.44,-.57);
+\node[note] at (2,-.93) {$\sum u_j=Y_i$};
+\node[note] at (6,-.93) {$\sum v_j=Y_{i+1}$};
+\draw[flow] (.57,.68)--node[above,note]{one adjacent pair}(7.43,.68);
+\end{tikzpicture}
+\caption{For $L=3$ a pair of complete groups spans seven readings.
+Reversing a tuple preserves its sum modulo three.}\label{fig:shares}
+\end{figure}
+
+\begin{lemma}[The visible statistics]\label{lem:masked}
+All encoded laws are stationary and have the two agreements in
+\Tref{th:joint}.
+\end{lemma}
+\begin{proof}
+One shift advances the uniform phase, shifting the stationary input
+at a wrap. Given a position, any proper subset of its tuple is
+independent uniform, by counting the completions of the sum.
+Conditional on phase, $k$ sampled sites thus see only fixed markers
+and independent uniform symbols, unless $k=L$ and they cover one
+whole tuple. In that case the sum itself is uniform under both laws.
+
+For $n\ge p_0$ the pattern of markers identifies the phase. Reflection
+permutes the possible patterns of equal weight. Within each pattern
+the incomplete groups are independent uniform noise, and complete
+groups reveal consecutive positions with the same conditional noise
+kernel in both directions. Their conditional divergence is
+$(m-1)_+B$ for $m$ complete groups, by \Pref{prop:slope} and the
+independent comparison. Shorter windows are symmetric by the same
+uniformity argument. Each adjacent pair of complete groups occupies
+$2L+1$ readings, and each possible start aligns with probability
+$1/p_0$. Averaging their count gives the displayed formula.
+\end{proof}
+
+\begin{lemma}[Reversal through a marker]\label{lem:marker}
+An input position generator with stationary row $\pi$, strictly
+positive matrix $K$ and ordinary edge divergence $D_{\rm in}$ gives
+an encoded lift with $\scost=0$ and rate $D_{\rm in}/p_0$.
+\end{lemma}
+\begin{proof}
+During a tuple store the input state $i$, the tuple and its index.
+Reflect the index $j\mapsto p_0-j$ and reverse the tuple at fixed
+$i$. At the marker between states $i$ and $h$, choose with equal
+probability one of two ways to advance. In the first, retain $i$
+at the marker and sample $h$ from row $i$ upon leaving it. In the
+second, sample $h$ upon entering the marker and retain $h$ on exit.
+Draw the new tuple when its first letter is reached, uniformly among
+the tuples whose sum is the displayed position of the stored state.
+Reversal swaps the marker modes at a fixed stored state. In either
+mode the stored state has law $\pi$. This gives a stationary law with
+uniform phase and a symmetric snapshot, and the reversal preserves
+each reading.
+
+The lift outputs the law of Definition~\ref{def:shares}. Exactly one
+transition of $K$ is drawn at each marker in either mode, so the stored
+states of successive tuples form the input chain. Given these states,
+each tuple is uniform among those with the displayed sum, independently
+of everything else, and the phase is uniform. The input reversal fixes
+every state.
+
+Write $D_{\rm in}=\sum_{i,h}\pi_iK_{ih}\log(\pi_iK_{ih}/\pi_h K_{hi})$.
+Each admissible
+tuple has conditional weight $3^{1-L}$. The deterministic edges inside
+a tuple and the marker edges retaining a state have equal reflected
+flow. For a fixed tuple the edge that uses $K_{ih}$ has flow
+$3^{1-L}\pi_iK_{ih}/(2p_0)$ and reflected flow
+$3^{1-L}\pi_hK_{hi}/(2p_0)$. Sum over tuples and both modes and use
+\Pref{prop:total}.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{th:joint}]
+The independent input uses the position itself, so $D_{\rm in}=B$.
+The long-window bound and Lemmas~\ref{lem:masked} and~\ref{lem:marker}
+give equality for every allowance. \Pref{prop:positive} supplies a
+positive rational input generator for each interleaving, so the
+encoded rate is finite even at zero allowance.
+
+Apply the same label function to two adjacent blocks of $s p_0$
+transitions. If their common site is a marker, both blocks begin
+and end with markers. In each, read the $s$ complete sums and take
+their $q$ internal increments in order. Otherwise assign a single
+special label fixed by reversal to both blocks. This is a function
+of each block alone since their endpoints have equal phase. On words outside the support use the
+special label unless the marker pattern is complete at both ends and
+throughout. Reversal
+reverses and negates each increment vector.
+
+The marker case has probability $1/p_0$. Its vector has law
+$\lambda^{\otimes q}$, where $\lambda=(1/2,1/4,1/4)$ in order
+$+,-,0$. The two vectors compare successive symbols in the same
+$q$ distinct streams, since their starts are $s$ increments apart.
+The unconditional label law $\rho$ and disagreement therefore satisfy
+\[
+ \KL{\rho}{R_*\rho}=\frac{qB}{p_0},\qquad
+ \delta=\frac{1-[1-2(x+y+z)]^q}{p_0}.
+\]
+For fixed $A$ choose $qB>p_0A$ and then let $N$ in the stream table
+tend to infinity. The label law stays fixed and $\delta\to0$.
+Corollary~\ref{cor:labels}, applied with block length $sp_0$ in
+place of $k$, forces $V_A\to\infty$. One sequence
+works pointwise for all finite allowances. At stage $j$ choose a
+member with $V_j>j$ and use monotonicity for every $A\le j$.
+\end{proof}

@@ -1,0 +1,45 @@
+{
+  "spec_version": 1,
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/calibrate.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/certificate.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_binary.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_shares.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/families.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/profile.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/triangle.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    }
+  ]
+}

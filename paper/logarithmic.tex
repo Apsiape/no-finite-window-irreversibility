@@ -1,0 +1,129 @@
+\section{Four predictive types give a matching logarithmic bound}\label{sec:log}
+
+The lower estimate in \Pref{prop:slope} grows as $\log N$, although
+$\log(x/y)$ grows linearly in $N$. We prove that the smaller order is
+sharp. A prediction of the next increment after a zero must distinguish
+the two rare sign probabilities very accurately. We reserve a fourth
+type for that prediction, so that the frequent sign predictions can
+allow errors of order $1/N$.
+
+\begin{lemma}[A positive factorization with a rare type]\label{lem:fourtypes}
+For fixed $\lambda$ in Definition~\ref{def:stream} and large $N$, write
+$P=ME$ with positive stochastic matrices, where $E$ has four rows
+indexed by $+,-,0,*$. For $d=+,-,0$ one can achieve
+\[
+ E_{dd}=1-O_\lambda(h),\qquad M_{dd}=1-O_\lambda(h).
+\]
+For $d=\pm$ both $E_{d,-d}$ and $M_{-d,d}$ are bounded below by a
+positive constant times $h$ depending only on $\lambda$.
+The logarithm of every entry in both matrices has absolute value
+$O_\lambda(N)$ as $N\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $\gamma=\min_{ij}P_{ij}/4$ and $\beta=bh/(8a)$. The minimum
+is of order $hr^{-N}$ because $y=h(a-b)/(r^N-1)$ and the remaining
+off-diagonal scales are $h$. Form $E$ by adding $\gamma$ in each
+coordinate to $1-3\gamma$ times each of the four rows
+\[
+ (1-\beta,\beta,0),\qquad(\beta,1-\beta,0),\qquad
+ (0,0,1),\qquad(1,0,0).
+\]
+For row $d$ of $P$ let $v=(P_{d,\cdot}-\gamma\one^\tr)/(1-3\gamma)$.
+Its entries are at least $3\gamma$.
+
+If $d=0$, choose row $M_{0,\cdot}$ in the listed order as
+\[
+ (v_-,v_-,v_0,v_+-v_-).
+\]
+The last entry is $(x-y)/(c(1-3\gamma))>0$. Mixing the four rows
+before addition of the background gives $v$, and $v_0=1-O_\lambda(h)$.
+
+If $d=\pm$, use $M_{d,0}=v_0$ and $M_{d,*}=\gamma$. Set
+$u_+=v_+-\gamma$, $u_-=v_-$, $s=u_++u_-$. For $j=\pm$ choose
+\[
+ M_{d,j}=\frac{u_j-\beta s}{1-2\beta}.
+\]
+These weights invert the two-sign mixture and sum to $s$. Since
+$z=bh-y\ge bh/2$ for large $N$, $P_{d,-d}\ge bh/(2a)=4\beta$.
+Also $\gamma=o_\lambda(h)$ as $N\to\infty$. The off-sign numerator
+is therefore at least $2\beta$ eventually and is $O_\lambda(h)$.
+The matching weight is $1-O_\lambda(h)$ by subtraction. All entries
+are bounded below by a fixed positive multiple of $\gamma$ for large
+$N$, giving the logarithm bound and the claimed factorization.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[card] (u) at (0,0) {type $i$};
+\node[card,fill=sea!7] (d) at (4,0) {increment $d$};
+\node[card] (v) at (8,0) {new type $j$};
+\draw[flow] (u)--node[above,note] {$E_{id}$}(d);
+\draw[flow] (d)--node[above,note] {$M_{dj}$}(v);
+\draw[flow,rust] (v.south) to[bend left=20] node[below,note]
+ {reverse weight $E_{j,-d}M_{-d,i}$} (u.south);
+\end{tikzpicture}
+\caption{A single stream update. The next emission law after $d$ is
+row $d$ of $ME$. The hidden tuple retains just one type per stream.}
+\label{fig:types}
+\end{figure}
+
+\begin{proposition}[Zero snapshot allowance]\label{prop:logupper}
+For the interleaving at fixed $k,\lambda$,
+$V_0=O_\lambda(\log N)$ as $N\to\infty$. A realization with
+$3\cdot4^k$ states suffices.
+\end{proposition}
+\begin{proof}
+Write $\omega=\lambda M$. Then $\omega E=\lambda$.
+At each position store a queue of $k$ independent types of law
+$\omega$. Drop the first type $i$, emit $d$ using $E_{i,\cdot}$,
+move by $d$ and append a type $j$ drawn from $M_{d,\cdot}$.
+The inserted type is independent of the untouched entries and has
+law $\omega$ after averaging. This proves stationarity, including the
+uniform position. Each stream has transition matrix $ME=P$ on its
+emissions and the streams are independent. Thus we have the required law.
+
+Reverse the order of the tuple at fixed position, leaving its symbols
+unchanged. This preserves the product distribution, so $\scost=0$.
+For the reversed edge the intermediate tuple factors cancel. The
+edge divergence reduces to
+\[
+ \sum_{i,d,j}\omega_i E_{id}M_{dj}
+ \log\frac{\omega_i E_{id}M_{dj}}{\omega_j E_{j,-d}M_{-d,i}} .
+\]
+In particular there is no multiplicative factor $k$ in this expression.
+The sign and zero types have $\omega_d\ge\lambda_d M_{dd}$ bounded
+away from zero. The exceptional type has mass $O_\lambda(h)$ since
+each $M_{dd}=1-O_\lambda(h)$. Hence the three triples $i=d=j$
+have total mass $1-O_\lambda(h)$. For the two sign triples the reverse
+probabilities are at least a constant times $h^2$, by
+\Lref{lem:fourtypes}. The zero triple reverses to itself.
+Their charge is at most $O_\lambda(\log N)$. All other terms have
+absolute log ratio $O_\lambda(N)$, including the stationary factors
+since $\omega$ is a mixture of rows of $M$. Their total absolute
+contribution is $O_\lambda(Nh)=O_\lambda(1)$.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{th:profile}]
+For comparison use independent increments of law $\lambda$.
+The uniform position itself is a stationary Markov realization with
+identity reversal and rate $B$. The divergence of $m$ increments is
+$mB$. Long windows force $V_A\ge B$ for each finite $A$, so this
+chain attains equality. At fixed $a+b\in(0,1)$, varying $a/b$ from
+one to infinity realizes every positive slope by continuity. We can
+choose $a+b=3/4$ throughout, making $\lambda$ a function of $B$.
+For $B=(\log 2)/4$ use $(1/2,1/4,1/4)$.
+
+For the interleaving combine \Pref{prop:slope}, \Lref{lem:queue}
+and \Pref{prop:positive}. Below $kB$, \Pref{prop:logupper} and
+$V_A\le V_0$ give the matching order. This proves all assertions.
+\end{proof}
+
+\begin{corollary}[What the linear profile implies]\label{cor:profile}
+On the class of triangle laws with $D_m=mB$ for every $m\ge1$,
+$B>0$, the infimum of $V_A$ is $B$ and its supremum is infinite
+for every fixed finite $A$.
+\end{corollary}
+\begin{proof}
+Use the independent increments for attainment of the long-window
+bound. Choose an integer $k>A/B$ in \Tref{th:profile} for the other direction.
+\end{proof}

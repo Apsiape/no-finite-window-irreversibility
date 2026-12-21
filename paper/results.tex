@@ -1,0 +1,133 @@
+\section{Main results}\label{sec:results}
+
+The first four theorems use Assumptions~\ref{ass:common}
+and~\ref{ass:dt}. A positive generator here means a generating
+transition matrix with every entry strictly positive. A lift
+attaining a cost may have zeros.
+
+\begin{mainthm}[Finite windows]\label{th:windows}
+For every integer $k\ge1$ and every finite $M>0$ there are stationary
+binary laws $P^0,P^1$ with positive rational generators such that
+\[
+ P_n^0=P_n^1\quad(1\le n\le k),\qquad
+ V_A(P^0)=0,\quad M<V_A(P^1)<\infty\quad(0\le A\le\infty).
+\]
+The first difference can occur at $k+1$ for $k\ge3$. The sorted
+conditional probabilities of a whole adjacent block can agree for
+every finite conditioning word, every block length and both directions.
+Alternatively one can require equality of the joint laws at any $k$
+distinct times, regardless of their spacing.
+\end{mainthm}
+
+\begin{mainthm}[The full law]\label{th:formula}
+For a finitely realized stationary law $P$ and $0\le A<\infty$,
+\begin{equation}\label{eq:formula}
+ \boxed{\displaystyle
+ V_A(P)=\inf_{N\ge1}
+ \sup_{\substack{m\ge1,\ \varphi:\mathcal Y^m\to\mathbb Q\\
+                  \lambda\in\mathbb Q_{>0}}}
+ \big\{\langle\varphi,P_m\rangle-\lambda A-\Gamma_N(\varphi,\lambda)\big\}.}
+\end{equation}
+Each constant in \eqref{eq:gamma} can be enclosed to any prescribed
+positive rational accuracy by a finite rational calculation independent
+of $P$. At fixed $N$ the inner supremum gives the least rate among
+finite mixtures of lifts of at most $N$ states each, with the prescribed
+law and allowance imposed on the mixture.
+\end{mainthm}
+
+A single score in \eqref{eq:formula} bounds the mixture problem at
+its own $N$. Our proof takes the infimum over $N$ only after optimizing
+the scores. Corollary~\ref{cor:stop} rules out a
+universally valid finite stopping rule based on the queried laws.
+
+\begin{mainthm}[Identical divergences at all window lengths]\label{th:profile}
+Under Assumptions~\ref{ass:common} and~\ref{ass:dt}, fix a slope $B>0$.
+There is a position process on the triangle with $D_m=mB$ for every $m\ge1$
+and $V_A=B$ for every budget. For each integer $k\ge1$ there is also
+a sequence of position processes indexed by sufficiently large integers
+$N$ with the same $D_m=mB$ and
+\[
+ V_A=B\quad(A\ge kB),\qquad
+ V_A=\Theta_{A,k,B}(\log N)\quad(0\le A<kB\text{ fixed},\ N\to\infty).
+\]
+For fixed $k$ the number of states in a strictly positive generating
+chain can be held fixed as $N$ varies. At $B=(\log 2)/4$ these generating
+chains can all be rational.
+\end{mainthm}
+
+The equality at and above the threshold holds for each member of the sequence.
+The divergence below the threshold is a limiting statement. Thus
+for any finite $A$ one may choose $k>A/B$ before increasing $N$.
+\Tref{th:joint} gives a four-letter example with both identical
+divergences and identical marginals on any prescribed number of sites.
+Its laws have a periodic marker and no strictly positive generator.
+
+The next result gives a quantitative comparison for a single record
+as the allowance varies. In its asymptotic formulas the subscript $p$
+allows dependence only on the fixed bias.
+
+\begin{mainthm}[The snapshot allowance for persistent motion]\label{th:triangle}
+Under Assumptions~\ref{ass:common} and~\ref{ass:dt}, for
+Definition~\ref{def:triangle} one has
+\[
+ D_m\le(1-\eps)[1+(m-1)\eps]J\quad(m\ge1).
+\]
+As $\eps\downarrow0$ at fixed $p$,
+\begin{align}
+ V_A&=w\log\frac{3}{p\eps}+o_p(1)
+       &&\text{uniformly for }0\le A<\infty,\label{eq:mainC}\\
+ V_A&=\eps\left(\frac{2J}{3}+\frac{(p-q)^2}{3}\right)+O_p(\eps^2)
+       &&\text{uniformly for }J\le A<\infty.\label{eq:mainres}
+\end{align}
+Along $p=1/2+1/k,\ \eps=2^{-k^2}$ for integers $k\to\infty$,
+$B\to0$ while $V_0\sim2k\log 2$. At $p=3/4,\ \eps=2^{-16}$ we have
+\[
+ B<0.55,\qquad 6.03072417<V_0<6.23822943,\qquad
+ V_{(\log 3)/2}<0.000006860 .
+\]
+\end{mainthm}
+
+The final result uses ordinary reversal in continuous time. Its rates
+are in nats per unit time. Here the optimization varies the hidden
+network at fixed switching statistics and fixed path law.
+
+\begin{mainthm}[Extra states in a binary sensor]\label{th:sensor}
+Under Assumptions~\ref{ass:common} and~\ref{ass:ct}, let
+$P=P(a,b,c,d)$ with $\mu>s$. Then
+\[
+ C_3(P)=+\infty\ \text{by infeasibility},\qquad C_4(P)=C_5(P)=U .
+\]
+For $P=P(32,2,10,40)$ a six-state realization has
+\[
+ \sigma_6=\frac{13335}{149}\log 2,\qquad
+ U-\sigma_6=\frac{75}{149}\log 2>0.
+\]
+Strict improvement with six states holds on a neighbourhood in
+$(S,s,\mu)$. For fixed $c>0$ and $P(3c+b,b,c,4c)$, a six-state
+cost satisfies $\sigma_6/U\to6/7$ as $b\downarrow0$, so the absolute
+saving is unbounded. For the family $P_b$ at fixed $\mu=2$, $s^2=3$,
+\[
+ U_b=\log\frac{3(2+b)}b,\qquad
+ C_8(P_b)=O(\log\log(1/b))\quad (b\downarrow0),\qquad
+ C_\infty(P_b)\le172\log 2 .
+\]
+Both constructions for $P_b$ use exit rates at most $21$. Thus even an eight-state
+fit can improve the four-rate cost by an arbitrarily large factor.
+\end{mainthm}
+
+\begin{table}[htbp]\centering\small
+\caption{Parameters that control the comparisons.}\label{tab:constants}
+\begin{tabular}{@{}P{.22\linewidth}P{.41\linewidth}P{.29\linewidth}@{}}
+\toprule
+Quantity & Meaning & Dependence and location\\\midrule
+$r,c_t$ & Memory and exact rate of the delayed binary rule & Window $k$ and bias $t$, \Sref{sec:windows}\\
+$N,\,2^{-j}$ & Component size bound and calibration mesh & Chosen separately, \Sref{sec:calibration}\\
+$kB$ & Limiting threshold for interleaved streams & Stream count and slope, \Sref{sec:streams}\\
+$J,\,\log(p/q)+1-q/p$ & Threshold and derivative at its endpoint & $p$, \eqref{eq:budget} and \Sref{sec:residual}\\
+$2\log415$ & Score for four positions & Fixed example, \Sref{sec:triangle}\\
+$\Delta,R_0$ & Half the canonical hazard difference and the ratio in $U$ & $(S,s,\mu)$, \eqref{eq:canonical}--\eqref{eq:U}\\
+$1/16,\,8$ & Starting radius cap and weight multiplier & Absolute, \Sref{sec:levels}\\
+$21,\,172\log 2$ & Exit cap of the constructions for $P_b$ and sufficient rate bound & Absolute, \Sref{sec:levels}\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,130 @@
+\section{The score constants admit rational enclosures}\label{sec:calibration}
+
+Fix the alphabet, $N,m,\varphi,\lambda$. We give two finite searches
+at each level $j\ge1$. One uses exact balanced flows. The other
+covers all possible flows, including the boundary where some states
+disappear. The difference of their answers gives a stopping criterion
+for \emph{one constant}.
+
+\begin{lemma}[Logarithms]\label{lem:series}
+Write a positive rational as $2^e v$ with $1\le v<2$ and integer $e$.
+For $1\le x\le2$ and $z=(x-1)/(x+1)$,
+\[
+ 0\le\log x-2\sum_{l=0}^{j-1}\frac{z^{2l+1}}{2l+1}
+ \le \frac{2z^{2j+1}}{(2j+1)(1-z^2)} .
+\]
+Applying these bounds to $v$ and $2$, exchanging endpoints when
+multiplying by a negative $e$, gives rational enclosures converging
+to the logarithm.
+\end{lemma}
+\begin{proof}
+Integrate the geometric series for $2/(1-z^2)$ from zero to $z$.
+Replace each omitted denominator by $2j+1$ and sum the geometric
+tail. Since $0\le z\le1/3$, the width tends to zero.
+\end{proof}
+
+\begin{lemma}[Lower bounds from balanced flows]\label{lem:grid}
+Enumerate sizes $n\le N$, observations and compatible involutions.
+At level $j$ put $q=2^j$. Among $n$-by-$n$ arrays $F$ of total one
+with entries in $\{0,1/q,\ldots,1\}$, retain those strictly positive
+with identical row and column margins. Evaluate the objective in
+\eqref{eq:gamma} with upper bounds on both costs from
+\Lref{lem:series}. The running maximum, including zero-cost constant
+outputs with their own scores, increases to $\Gamma_N$.
+\end{lemma}
+\begin{proof}
+Each retained array defines a lift using its row sums as $\pi$ and
+$K_{ih}=F_{ih}/\pi_i$. All finite word probabilities are rational.
+Using upper endpoints for logarithms gives an objective no larger
+than the true one. Every such candidate reappears on finer meshes.
+
+Conversely take any occupied finite-cost lift. Its flow and the
+mirrored reverse have equal supports by finiteness and involutivity.
+Mix its flow with a small amount of the uniform flow on the same
+states. The simultaneous zeros receive equal masses. As the mixing
+weight goes to zero, the edge and snapshot divergences converge to
+their original values. So do their difference, the rate, and all
+word probabilities.
+
+A positive balanced flow is a finite sum of directed cycles, each
+of constant weight on its edges. Indeed follow positive edges to a
+repeated vertex and subtract the smallest weight around that cycle.
+Balance is preserved and at least one edge disappears each time.
+Round each cycle weight down to a multiple of $1/q$ and put the
+missing total on one self-loop. These balanced arrays converge to
+the positive flow and eventually remain positive. Continuity there
+and arbitrary precision on each recurring array prove the claim.
+\end{proof}
+
+\begin{definition}[A finite cover]\label{def:boxes}
+Use the same mesh and discrete choices, allowing zeros and imbalance.
+Centre a box at every probability array on the mesh, with entry radii
+$1/q$ and row-mass radii $n/q$, clipped to $[0,1]$. Discard a centre
+if any row sum differs from its corresponding column sum by more
+than $2n/q$. Enclose $K_{ih}$ and $K^\dagger_{ih}$ by dividing the
+entry intervals for $F_{ih}$ and $F_{\theta h,\theta i}$ by those
+for $\pi_i$ and $\pi_{\theta i}$ respectively. For a quotient use
+the lower numerator over the upper denominator and conversely, clipping
+to $[0,1]$. If the lower denominator vanishes use upper bound one,
+and if both denominator endpoints vanish use $[0,1]$.
+\end{definition}
+
+\begin{lemma}[Upper bounds from boxes]\label{lem:boxes}
+The following maximum is an upper bound on $\Gamma_N$ and converges
+to it as $j\to\infty$. For each retained box form an upper score
+and lower costs by the following rules, then maximize the resulting
+objective over boxes and discrete choices.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Shift the payoff by subtracting $\min(0,\min\varphi)$.
+In the nonnegative expansion over all hidden paths use upper endpoints
+of the initial masses and transitions. Restore the shift and cap the
+answer by $\max(0,\max\varphi)$.
+\item In \eqref{eq:tangent} use $t=u/v$ for $1\le u,v\le j$,
+the lower logarithm enclosure of \Lref{lem:series}, and $t=1$
+exactly. Minimize each resulting linear form on the two intervals
+by endpoints and take the largest of these minima. Sum the scalar
+bounds for each divergence. Multiply the row bounds in the rate by
+the lower endpoints of the corresponding initial masses.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Round a balanced probability array down on the mesh and distribute
+the missing units to entries with largest remainders. This gives a
+centre within $1/q$ in every entry. The row and column tests therefore
+keep its box. Each objective estimate is an upper bound there by
+nonnegativity of the shifted path coefficients and of the scalar
+lower bounds, the latter ensured by $t=1$.
+
+Along a subsequence realizing the upper limit, fix the discrete choices
+and take converging maximizing centres. Their limit is balanced. A
+path starting in a limiting null state has vanishing initial upper
+bound. If it first enters a null state later, the corresponding entry
+vanishes by balance, and its source mass has a positive limit. That
+transition upper bound thus vanishes. For all other paths the factors
+converge to the actual ones. This proves convergence of the upper
+score, since the sum is finite.
+
+Each fixed rational tangent is eventually available with converging
+coefficients and shrinking mass intervals. The lower limit of the
+snapshot bound is consequently at least the limiting snapshot cost.
+An occupied state with null mirror would force this cost to infinity,
+impossible for a maximizing sequence since $\lambda>0$ and constant
+outputs are available. The transition intervals and their reverses
+therefore shrink on all occupied rows. Applying the same tangent
+argument to these rows gives a lower limit at least the true rate,
+discarding nonnegative bounds on the other rows. Delete null states.
+The limiting upper objective cannot exceed $\Gamma_N$.
+\end{proof}
+
+\begin{proof}[Completion of \Tref{th:formula}]
+Intersect the intervals from Lemmas~\ref{lem:grid} and~\ref{lem:boxes}
+through successive levels. Both ends converge to the same real number,
+so any positive rational width is eventually reached. All operations
+at a fixed level are finite and rational. No part of this computation
+uses the observed probabilities.
+\end{proof}
+
+The cost of the enumeration grows rapidly. Even exact knowledge of
+every constant would leave an unbounded choice of word lengths and
+component sizes in \eqref{eq:formula}. The next question is whether
+one can replace the words by a customary summary at each length.

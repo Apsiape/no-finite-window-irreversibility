@@ -1,0 +1,69 @@
+\section{Discussion and outlook}\label{sec:discussion}
+
+\subsection{What the record forces}
+
+There are two ways to lose information in the examples. Truncation
+can discard the first word on which a direction becomes visible.
+Replacing words by their reversal divergences can discard information
+even when every length is retained. In the delayed sign rule the
+identity of the preferred next sign matters. In the interleaved
+streams the evidence is the repeated sequence of directions on
+opposite sides of a cut. Both are properties of labelled words, the
+data used in \eqref{eq:formula}.
+
+The order of the quantifiers matters. A single delayed pair defeats
+all snapshot allowances simultaneously at a prescribed window length.
+With all reversal divergences fixed, we choose a sufficiently large
+number of streams for the allowance in question. In that construction
+the least rate in fact returns to the common visible slope when the
+allowance covers the whole queue.
+
+A record bounds the total irreversibility of a hidden path. Its
+reversal divergence over $m$ steps constrains $\scost+m\sigma$.
+It does not locate the asymmetry in a particular transition or
+physical part of the apparatus. Even the split between a stationary
+snapshot and the dynamics depends on how reversal acts and on what
+the hidden state must remember. For the persistent walk with odds
+three to one, allowing $(\log3)/2$ nats in the stationary state
+permits opposite directions to be paired despite their different
+weights. At zero allowance some of the more frequent direction must
+remain unpaired. Rare moves in the opposite direction then enter
+the cost at every step.
+
+The sensor illustrates a different limitation. Knowing the complete
+switching law still leaves room to distribute currents differently
+among hidden states. A successful fit gives an upper bound on the
+infimum. Any lower bound on that infimum applies to every compatible
+mechanism. Even a fit that is optimal for its state count can exceed the
+unrestricted infimum by an arbitrarily large amount.
+
+The units of these comparisons are nats, nats per step or nats per
+unit time. To infer heat one would have to specify bath couplings and
+justify the physical reversal of the actual transitions. A reversal
+chosen to minimize a statistical divergence need not have that meaning.
+
+\subsection{Open problems}
+
+For a given record, does some finite lift attain the unrestricted
+infimum? The mixture argument gives attainment at fixed component
+size when the value is finite. It leaves open whether larger components
+keep improving the answer indefinitely. A related question is which
+additional restrictions on transition probabilities or memory give
+useful error bounds for a finite computation. A known dimension bounds
+the word length needed to identify the law, but the cheapest
+realization can be larger.
+
+Two concrete optima also remain open. For the binary sensor, what are
+the least six-state cost $C_6$ and the unrestricted ordinary-reversal
+infimum $C_\infty$? At $(32,2,10,40)$ the network of
+\Pref{prop:cert} shows only $C_6\le U-(75/149)\log 2$, and other
+choices of its middle mass give cheaper exact six-state realizations.
+For $P_b$ the lower bound $2\Delta\at(\Delta/\mu)$ of
+\cite[Eq.~(7)]{DS} gives $\log 3\le C_\infty(P_b)\le172\log 2$.
+For the triangle, what is the exact curve at a fixed
+positive refresh probability? The four-reading test and the two-shift
+lift leave a nonzero interval even at zero allowance.
+
+\section*{How this work was done}
+\addcontentsline{toc}{section}{How this work was done}
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim.

@@ -1,0 +1,214 @@
+\section{A middle switching rate preserves the entire sensor law}\label{sec:cert}
+
+We now pass to continuous time and ordinary reversal
+(Assumptions~\ref{ass:common} and~\ref{ass:ct}). We first prove the
+strict inequality in \Tref{th:sensor}. The essential
+step is to compare the two mechanisms after arbitrary observation times.
+For a general network, a match of a finite list of waiting-time moments
+alone would leave the correlations across switches undecided.
+
+\subsection{Four columns determine all observation probabilities}
+
+For the four-rate family, Dobrynin and Stroujkova write every path
+density through the columns $\one,g$ of a sign, with exactly the
+matrices $A_0,N_0$ below \cite[(S1.8)--(S1.10)]{DS}. The next lemma
+extends this two-column action on each sign to a rectangular map for
+arbitrary networks.
+
+\begin{lemma}[Hazard criterion]\label{lem:criterion}
+In the continuous-time setting suppose a realization satisfies
+\begin{equation}\label{eq:inter}
+ Cg=s^2\one,\quad Qg=S(\mu\one-g),\quad
+ \pi D_z\one=1/2,\quad \pi D_z g=\mu/2\quad(z=+,-).
+\end{equation}
+Its displayed law depends only on $(S,s,\mu)$. 
+\end{lemma}
+\begin{proof}
+Form the matrix $W$ with columns $D_+\one,D_+g,D_-\one,D_-g$, in this
+order. Applying $C$ and $Q-C$ separately gives
+\[
+ QW=W\mathcal Q,\qquad
+ \mathcal Q=\begin{pmatrix}A_0&N_0\\N_0&A_0\end{pmatrix},\qquad
+ A_0=\begin{pmatrix}0&S\mu-s^2\\-1&-S\end{pmatrix},\quad
+ N_0=\begin{pmatrix}0&s^2\\1&0\end{pmatrix}.
+\]
+Here $A_0$ describes action within a sign, since $(Q-C)\one=-g$
+and $(Q-C)g=(S\mu-s^2)\one-Sg$. Also $D_zW=W\mathcal D_z$,
+where $\mathcal D_z$ selects the corresponding pair of coordinates.
+The exponential series gives $e^{tQ}W=We^{t\mathcal Q}$.
+
+For positive gaps $t_i$ the cylinder probability is
+\[
+ \pi D_{z_0} e^{t_1Q}D_{z_1}\cdots e^{t_l Q}D_{z_l}\one .
+\]
+Substitute $\one=Wv$ with $v=(1,0,1,0)^\tr$. Moving $W$ to the
+left replaces the matrices by their four-dimensional actions and the
+initial row by $\pi W=(1,\mu,1,\mu)/2$. This proves equality for every
+cylinder. Right continuity determines the path law from these cylinders.
+\end{proof}
+
+\begin{lemma}[Sensor invariants]\label{lem:sym}
+All four-rate generators of Definition~\ref{def:four} satisfy \eqref{eq:inter}. Their observed laws are
+time symmetric. In the regime $\mu>s$ the three parameters can be
+recovered from the law and successive complete dwell times are dependent.
+\end{lemma}
+\begin{proof}
+Within either sign $g=(c,d)^\tr$, $Mg=cd\one$ in these coordinates
+and $(T+M)g=S(\mu\one-g)$. The stated stationary weights give the
+two means. By \Lref{lem:ct}, $-H'(0)=\mu$, $H''(0)=s^2$, and
+\[
+ H'''(0)=\pi C(Q-C)g=S(\mu^2-s^2)-\mu s^2.
+\]
+These three numbers recover the parameters whenever $\Delta>0$.
+
+To check reversal let
+\[
+ G=\begin{pmatrix}1&\mu\\\mu&s^2\end{pmatrix},\qquad
+ \mathcal G=\diag(G,G).
+\]
+Both $GA_0$ and $GN_0$ are symmetric. Also $\mathcal G$ commutes with
+both reduced projectors and $\pi W=v^\tr\mathcal G/2$. Transposing a
+scalar cylinder and moving $\mathcal G$ through its factors reverses
+their order without changing its value. This uses only symmetry of the
+products, even when $G$ is indefinite. The recovery of the parameters
+and this reversal argument rederive \cite[(S1.11)--(S1.14)]{DS} and
+\cite[(S2.1)--(S2.2)]{DS}, where $G$ is the matrix of (S2.1).
+
+At a typical stationary switch the post-switch row is $\pi C/\mu$ by
+flux weighting. The density of the next dwell at $0+$ is
+$\pi C^2\one/\mu=s^2/\mu$. The joint density of the next two at the
+origin is $\pi C^3\one/\mu=s^2$. Indeed between successive switches
+the transition matrix with survival is $e^{t(Q-C)}$, continuous down
+to the identity. The second dwell has the same marginal, and the two
+displayed densities fail to factor for $\mu>s$. By sign symmetry the
+calculation holds for either initial switch direction.
+\end{proof}
+
+For constructions we will usually verify the drift using only same-sign
+transitions. When $Cg=s^2\one$, the second identity in \eqref{eq:inter}
+is equivalent to
+\begin{equation}\label{eq:drift}
+ \sum_{\substack{j\ne i\\ f(j)=f(i)}} Q_{ij}(g_j-g_i)
+ =\phi(g_i),\qquad \phi(x)=x^2-Sx+S\mu-s^2 .
+\end{equation}
+The switch contribution to $Qg$ is $s^2-g_i^2$. For a sign-symmetric
+stationary realization the mean condition then follows by multiplying
+$Qg$ by $\pi$.
+
+\subsection{An integer certificate}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\foreach \x/\y/\name/\lab in {0/2/a/L_+,2.8/2/b/H_+,2.8/0/c/L_-,0/0/d/H_-,
+ 5.6/2/e/L_+,8/2/f/I_+,10.4/2/g/H_+,10.4/0/h/L_-,8/0/i/I_-,5.6/0/j/H_-}
+ \node[vertex] (\name) at (\x,\y) {$\lab$};
+\draw[flow] (a)--node[above,font=\small]{$32:2$}(b);
+\draw[flow] (c)--node[below,font=\small]{$32:2$}(d);
+\draw[flow,sea] (b)--node[right,font=\small]{$40:10$}(c);
+\draw[flow,sea] (d)--node[left,font=\small]{$40:10$}(a);
+\draw[flow] (e)--node[above,font=\small]{$96:42$}(f);
+\draw[flow] (f)--node[above,font=\small]{$42:3$}(g);
+\draw[flow] (h)--node[below,font=\small]{$96:42$}(i);
+\draw[flow] (i)--node[below,font=\small]{$42:3$}(j);
+\draw[flow,sea] (g)--node[right,font=\small]{$40:10$}(h);
+\draw[flow,sea] (j)--node[left,font=\small]{$40:10$}(e);
+\draw[pair,dashed] (f)--node[right,font=\small]{$20:20$}(i);
+\node[note] at (1.4,-1.03) {$90\log 2$};
+\node[note] at (8,-1.03) {$(13335/149)\log 2$};
+\end{tikzpicture}
+\caption{Each arrow specifies the order of the two rates on its edge.
+Vertical edges change the visible sign. The extra middle switch carries
+zero net current. The numbers below the networks are irreversibility rates.}
+\label{fig:cycles}
+\end{figure}
+
+
+
+\begin{proposition}[Strict saving]\label{prop:cert}
+At $(32,2,10,40)$ the generator with diagonal and off-diagonal sign
+blocks
+\[
+ T_6=\begin{pmatrix}-106&96&0\\42&-104&42\\0&3&-43\end{pmatrix},
+ \qquad
+ M_6=\begin{pmatrix}0&0&10\\0&20&0\\40&0&0\end{pmatrix}
+\]
+realizes the required law with the cost in \Tref{th:sensor}.
+\end{proposition}
+\begin{proof}
+Take the stationary row $(83,99,116,83,99,116)/596$. The common current
+around the outer cycle of \Fref{fig:cycles} is verified by
+\[
+ 83\cdot96-99\cdot42=99\cdot42-116\cdot3=116\cdot40-83\cdot10=3810 .
+\]
+The middle edge balances, so these equalities prove stationarity.
+For the four-state generator the sign blocks are
+\[
+ T_4=\begin{pmatrix}-42&32\\2&-42\end{pmatrix},\qquad
+ M_4=\begin{pmatrix}0&10\\40&0\end{pmatrix}.
+\]
+The parameters are $S=84,\ s^2=400,\ \mu=25$. In the six-state
+chain the hazard column in a sign is $(10,20,40)^\tr$. Its conditional
+mean is $25$, multiplication by $M_6$ gives the constant $400$ and
+multiplication by $T_6+M_6$ gives $(1260,420,-1260)^\tr$.
+\Lref{lem:criterion} proves the assertion about the law.
+
+The probabilities telescope in the product of flux ratios around the
+outer cycle. Consequently
+\[
+ \sigma_6=\frac{2\cdot3810}{596}
+   \log\frac{96\cdot42\cdot40}{42\cdot3\cdot10}
+ =\frac{1905}{149}\log 128 .
+\]
+Since $\Delta=15$ and $R_0=64$, $U=90\log 2$. Subtraction gives
+$90\cdot149-7\cdot1905=75$ in units of $(\log 2)/149$.
+\end{proof}
+
+\begin{proposition}[Stability of the strict comparison]\label{prop:neighbour}
+There is a relatively open set of four-rate records containing the
+certificate on which a six-state generator improves $U$.
+\end{proposition}
+\begin{proof}
+Use the canonical parameters from \Lref{lem:canonical} and write
+$\kappa=\sqrt{d_0/c_0}$. Give each sign three hazards
+$c_0,\kappa c_0,d_0$ in this order. A switch takes each state to the
+state in reverse order in the other sign. Thus the product of matched
+hazards is $s^2$. From low to middle use rate $(1+\kappa)a_0$,
+from high to middle $(1+1/\kappa)b_0$ and from the middle to each
+endpoint $h$. The three drifts are
+\[
+ (d_0-c_0)a_0,\qquad h(c_0+d_0-2s),\qquad -(d_0-c_0)b_0 .
+\]
+These equal $\phi(c_0),\phi(s),\phi(d_0)$, respectively.
+Equation~\eqref{eq:drift} and symmetry give \eqref{eq:inter}. The finite
+chain is connected with fixed reciprocal support. Its unique stationary
+weights vary continuously by solving the normalized linear system, so
+the cost varies continuously as well. The construction specializes to
+\Pref{prop:cert}, where the inequality is strict. The parameter change
+between $(c_0,d_0,b_0)$ and $(S,s,\mu)$ has a continuous inverse here.
+\end{proof}
+
+\begin{corollary}[An explicit range of improvements]\label{cor:slice}
+For canonical parameters with $c_0=c$, $d_0=4c$ and $b_0=b>0$,
+the preceding six-state construction has cost
+\[
+ \sigma_6=\Delta\,\frac{24c+7b}{28c+9b}\log(2R_0),\qquad
+ R_0=4(3c+b)/b .
+\]
+It improves $U$ whenever $R_0\ge64$. At fixed $c>0$ the ratio
+$\sigma_6/U$ tends to $6/7$ as $b\downarrow0$.
+\end{corollary}
+\begin{proof}
+Write $m$ for the middle mass conditional on one sign. The conditional
+mean $5c/2$ at hazards $c,2c,4c$ fixes the two endpoint masses as
+$1/2-2m/3$ and $1/2-m/3$. Balance at the middle gives
+\[
+ 2(4c+b)m=3(3c+b)(1/2-2m/3)+(3b/2)(1/2-m/3),
+ \qquad m=\frac{9(2c+b)}{2(28c+9b)} .
+\]
+The middle switch balances. The sum of the two high-to-low switch
+currents is $4c(1/2-m/3)-c(1/2-2m/3)=\Delta(1-4m/9)$.
+The product of forward rates divided by reverse rates on each half of
+the cycle is $2R_0$. This gives the displayed cost. For $R_0\ge64$,
+$\log(2R_0)/\log R_0\le7/6$ and $7(24c+7b)<6(28c+9b)$.
+The limit follows directly from the formula.
+\end{proof}

@@ -1,0 +1,207 @@
+\section{A sequence of levels keeps the cost bounded}\label{sec:levels}
+
+For the upper bounds in \Tref{th:sensor} we build networks with four states
+per level. The drift calculation fixes the rates from stationary fluxes.
+\Lref{lem:positive} verifies positivity and a common exit cap, and
+\Lref{lem:cost} separates the choice of level spacing from the cost
+calculation. Two choices give the eight-state bound and the iterated
+logarithm.
+
+We work with $P_b$ of Definition~\ref{def:four}. Here
+\[
+ S=6+2b,\quad \mu=2,\quad s^2=3,\qquad
+ \phi(z)=(3-z)^2+2b(2-z),\qquad U_b=\log\frac{3(2+b)}b
+\]
+for positive $b$. Here $\lstar x$ counts iterations of the base-two logarithm until the
+result is at most one. The difficulty as $b$ decreases is the high state
+of hazard $3$. Its prescribed drift $\phi(3)=-2b$ leaves little room
+for a return to low hazard. We shift much of the high-state mass just below $3$.
+A transition to a higher level can then offset a transition to the low
+state. Only a small current has to reach the final level.
+
+\begin{definition}[Levels and weights]\label{def:levels}
+Choose $r_0,\ldots,r_N$ with
+\[
+ 0<r_0\le1/16,\quad 0<r_{i+1}\le r_i/2\ (i<N),\quad r_N\ge\sqrt b .
+\]
+Allow $N=0$. Append $r_{N+1}=0$ and write $\rho_i=r_i$ for
+$i\le N$, $\rho_{N+1}=\sqrt b$.
+
+In each sign, level $i$ has states $L_i,H_i$ with respective hazards
+and unnormalized stationary weights
+\[
+ x_i=3/y_i,\quad y_i=3-r_i,\quad G_i=y_i-x_i,\qquad
+ p_i,\ q_i,\quad q_0=1,\quad q_{i+1}=8r_iq_i.
+\]
+Below we specify $p_i$. Each switch exchanges low and high at the same
+level across signs, at the stated source hazard. Put
+$W=\sum_i(p_i+q_i)$ and normalize both signs together by $2W$.
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\foreach \x/\t/\idx in {0/a/i,4/b/{i+1},8/c/{i+2}}{
+ \node[vertex] (H\t) at (\x,2.55) {$H_{\idx}$};
+ \node[vertex] (L\t) at (\x,0) {$L_{\idx}$};
+ \draw[flow] (L\t.65)--node[right,note] {$A_{\idx}$} (H\t.295);
+ \draw[flow,rust] (H\t.245)--node[left,note] {$B_{\idx}$} (L\t.115);
+}
+\draw[flow] (Ha)--node[above,note] {$J_i+t_i$}(Hb);
+\draw[flow] (Hb)--node[above,note] {$J_{i+1}+t_{i+1}$}(Hc);
+\draw[flow] (Lc)--node[below,note] {$J_{i+1}+t_{i+1}$}(Lb);
+\draw[flow] (Lb)--node[below,note] {$J_i+t_i$}(La);
+\foreach \a/\b/\idx in {a/b/i,b/c/{i+1}}{
+\draw[flow,rust] (H\b.217) to[bend left=11] node[below,note] {$t_{\idx}$} (H\a.323);
+\draw[flow,rust] (L\a.37) to[bend left=11] node[above,note] {$t_{\idx}$} (L\b.143);}
+\end{tikzpicture}
+\caption{Same-sign fluxes in unnormalized weights. Each level also
+has switches $H_i\to L_i$ and $L_i\to H_i$ into the opposite sign.
+The horizontal currents on the two rows run in opposite directions.}
+\label{fig:levels}
+\end{figure}
+
+\subsection{Balance and the prescribed drift fix the vertical rates}
+
+\begin{definition}[Flux rule]\label{def:flux}
+On a link from $i$ to $i+1$ set
+\[
+ E_i=y_{i+1}-y_i,\qquad D_i'=x_i-x_{i+1},\qquad
+ J_i=4q_i r_i,\qquad t_i=\frac{q_{i+1}\rho_{i+1}^2}{4E_i}.
+\]
+At missing links all four quantities vanish. Give $H_i\to H_{i+1}$
+and $L_{i+1}\to L_i$ flux $J_i+t_i$ and each reverse flux $t_i$.
+Use flux $A_i$ for $L_i\to H_i$ and $B_i$ for its reverse, determined
+successively by the equations
+\begin{equation}\label{eq:ladder}
+\begin{aligned}
+ B_iG_i&=(J_i+t_i)E_i-t_{i-1}E_{i-1}-q_i\phi(y_i),\\
+ C_i'&=(J_{i-1}+t_{i-1})D_{i-1}'-t_iD_i',\\
+ p_i&=\frac{G_i(q_i y_i+B_i+J_i-J_{i-1})+C_i'}{S(2-x_i)},\\
+ A_iG_i&=p_i\phi(x_i)-C_i'.
+\end{aligned}
+\end{equation}
+Divide each same-sign flux by its source weight for the rate. All other
+off-diagonal rates except the stated switches vanish. Diagonals restore
+zero row sums.
+\end{definition}
+
+\begin{lemma}[Balance]\label{lem:balance}
+When all specified weights and link fluxes and all vertical fluxes are
+positive, the construction realizes $P_b$.
+\end{lemma}
+\begin{proof}
+The first and last lines of \eqref{eq:ladder} impose the drifts in
+\eqref{eq:drift} at high and low states, respectively. In the low row
+the move to level $i-1$ increases the hazard, accounting for the sign
+of $C_i'$. Since $x_i y_i=3$ we have $Cg=3\,\one$ and
+$\phi(x_i)+G_ix_i=S(2-x_i)$. Thus the formula for $p_i$ says
+\[
+ p_i x_i+A_i-q_i y_i-B_i=J_i-J_{i-1}.
+\]
+This is balance at both states of each level by \Fref{fig:levels} and
+symmetry between signs. The normalized balance equations give stationarity. The drift gives $Qg=S(2\one-g)$. Its stationary mean
+fixes the mean hazard, so \Lref{lem:criterion} applies.
+\end{proof}
+
+\begin{lemma}[Positive reciprocal rates]\label{lem:positive}
+For every permitted sequence of radii the weights and internal fluxes satisfy
+\begin{equation}\label{eq:pos}
+ q_i/2\le p_i\le2q_i,\qquad
+ q_i/2\le A_i\le8q_i,\qquad
+ q_i\rho_i^2/4\le B_i\le5q_i\rho_i^2 .
+\end{equation}
+The chain is connected, has reciprocal support, $W<\infty$ and exit
+rates at most $21$.
+\end{lemma}
+\begin{proof}
+The hazard bounds are
+\[
+ 1\le x_i\le9/8,\qquad 47/16\le y_i\le3,\qquad 7/4\le G_i\le2.
+\]
+On links, $r_i/2\le E_i\le r_i$ and
+$0<D_i'=3E_i/(y_i y_{i+1})\le E_i$. Also
+$t_i/J_i=\rho_{i+1}^2/(2E_i)\le1/32$. For a link to a positive
+radius use $\rho_{i+1}\le r_i/2$. On the final link use $E_i=r_i$
+and $\rho_{i+1}\le r_i$. We have $J_i\le q_i/4$ and
+$J_{i-1}\le q_i/2$. Since the two nonnegative terms defining $C_i'$
+are each at most $q_i/16$, $|C_i'|\le q_i/16$.
+
+At a positive radius, $2q_ir_i^2\le J_i E_i\le4q_ir_i^2$,
+$t_iE_i\le q_ir_i^2/8$, and $t_{i-1}E_{i-1}\le q_ir_i^2/4$.
+The value $\phi(y_i)=r_i^2-2b(1-r_i)$ lies between $-2r_i^2$
+and $r_i^2$. Thus $B_iG_i/(q_ir_i^2)$ lies between $3/4$ and $7$.
+At the finite endpoint $B_{N+1}G_{N+1}=7q_{N+1}b/4$. These facts
+give the asserted bounds on $B_i$.
+
+The numerator defining $p_i$, divided by $q_i$, lies between
+\[
+ (7/4)(47/16-1/2)-1/16>7/2
+ \quad\text{and}\quad 6+7/256+1/2+1/16<7 .
+\]
+For the upper estimate use $B_iG_i\le7q_i\rho_i^2$. The denominator
+lies between $5$ and $7$, giving the bounds on $p_i$. Finally
+$3\le\phi(x_i)\le5$ gives the bounds on $A_i$ by the last line of
+\eqref{eq:ladder}. The connecting rates and their reverses are positive.
+Since $q_{i+1}\le q_i/2$, the normalization is finite. From either
+state the outgoing flux to neighbouring levels is at most $q_i$.
+The total exit rate is bounded by $3+(8q_i+q_i)/(q_i/2)=21$.
+\end{proof}
+
+\subsection{The cost permits very different spacings}
+
+\begin{lemma}[Summable charges]\label{lem:cost}
+Let $\ell_i=\log_2(1/\rho_i)$. If $\ell_{i+1}\le1/r_i$ on every link,
+then
+\[
+ \frac{\sigma}{\log 2}\le
+ \frac{66\sum_i q_i+16\sum_iq_i\ell_i}{W}
+ \le\frac23(194+16\ell_0).
+\]
+\end{lemma}
+\begin{proof}
+Counting both signs cancels the factor two in the normalization. Before
+division by $W$, each switch pair $p_ix_i,q_i y_i$ has larger flux at
+most $3q_i$ and ratio at most six in either direction. Its charge in
+units of $\log 2$ is at most $9q_i$. The vertical pair $A_i,B_i$
+costs at most $8q_i(5+2\ell_i)$ by \eqref{eq:pos}. The two horizontal
+pairs cost together
+\[
+ 2J_i\log_2(1+J_i/t_i)
+ =8q_i r_i\log_2(1+2E_i/\rho_{i+1}^2)
+ \le 8q_i r_i(2+2\ell_{i+1})\le17q_i.
+\]
+Summing gives the first bound. For the second use
+$q_{i+1}\ell_{i+1}\le8q_i$, $q_0=1$ and
+$W\ge(3/2)\sum_iq_i$.
+\end{proof}
+
+\begin{proposition}[Two finite schedules]\label{prop:schedules}
+For $L_b=\log_2(1/\sqrt b)\ge16$,
+\[
+ C_8(P_b)/\log 2\le\tfrac23(194+16\log_2 L_b).
+\]
+For all $0<b\le2^{-8}$, at most $4(2+\lstar(1/\sqrt b))$ states
+suffice for cost at most $172\log 2$.
+\end{proposition}
+\begin{proof}
+For the first bound choose $N=0$ and $r_0=1/L_b\ge2^{-L_b}$.
+The terminal $\ell_1=L_b$ saturates the link condition. There are
+two levels. Compare the resulting bound with $U_b/\log 2\ge2L_b$.
+
+For the second construction start at $r_0=1/16$. While
+$2^{-1/r_i}>\sqrt b$, append $r_{i+1}=2^{-1/r_i}$. Otherwise append
+the final zero level. The positive radii decrease by at least a factor
+of two since $2^x\ge2x$ for $x\ge16$. Each link satisfies the cost
+condition, including the final one. Now $\ell_0=4$, giving $172$ in
+\Lref{lem:cost}. Every positive step sends $1/r_i$ to $2^{1/r_i}$,
+increasing its iterated logarithm by one. Since $1/r_N\le1/\sqrt b$,
+the count follows. Lemmas~\ref{lem:positive} and~\ref{lem:balance}
+ensure the exit cap and equality of laws in both constructions.
+\end{proof}
+
+\begin{proof}[Completion of \Tref{th:sensor}]
+The canonical parameters of $P_b$ give the asserted $U_b$.
+\Pref{prop:schedules} supplies both upper bounds, since $\log_2 L_b$
+is of order $\log\log(1/b)$ as $b\downarrow0$. In particular the
+cost of the two-level construction divided by $U_b$ tends to zero.
+\end{proof}

@@ -1,0 +1,102 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={No finite window determines how irreversible a hidden process must be},
+ pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+
+\newcommand{\diff}{\mathrm d}
+\newcommand{\KL}[2]{D\!\left(#1\,\middle\|\,#2\right)}
+\newcommand{\bin}[2]{d\!\left(#1\,\middle\|\,#2\right)}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\scost}{\alpha}
+
+\newcommand{\lstar}{\log_2^*}
+\newcommand{\labelset}{\mathcal Z}
+
+\newcommand{\Tref}[1]{Theorem~\ref{#1}}
+\newcommand{\Lref}[1]{Lemma~\ref{#1}}
+\newcommand{\Pref}[1]{Proposition~\ref{#1}}
+\newcommand{\Sref}[1]{Section~\ref{#1}}
+\newcommand{\Fref}[1]{Figure~\ref{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rust}{HTML}{A44922}
+\definecolor{ink}{HTML}{1A3654}
+\tikzset{vertex/.style={circle,minimum size=8.5mm,inner sep=1pt,draw=ink,fill=ink!5,font=\small},
+ pair/.style={draw=sea,very thick}, flow/.style={draw=ink,thick,-{Stealth[length=2mm]}},
+ card/.style={rectangle,rounded corners=2pt,draw=ink!60,fill=ink!4,minimum height=9mm,
+ align=center,inner xsep=7pt,inner ysep=5pt,font=\small},
+ note/.style={font=\small,text=ink}, accent/.style={draw=rust,thick}}
+\title{No finite window determines how irreversible\\a hidden process must be\\[.3em]
+\small Inference from stationary records without a bound on the number of hidden states}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How irreversible must a hidden process be to produce an observed record? Suppose we know the exact probabilities of all strings of readings up to some length. However long that window is, two stationary binary records can agree on every probability in that window and require arbitrarily different rates of hidden irreversibility. We minimize the hidden path divergence per step over finite stationary Markov chains with a deterministic observation and a reversal that preserves each reading. We bound how much asymmetry one stationary snapshot may carry. In a separate three-symbol construction, at any fixed finite allowance, identical relative entropies against reversal at every length can still conceal an unbounded gap. For a record with a finite realization and a finite allowance, the full law determines the least rate through a variational formula using scores of visible words and constants computable in advance. Without a common bound on the number of hidden states, and for any prescribed finite absolute error, no deterministic procedure using only exact window probabilities can always stop after finitely many queries within that error. For persistent motion on a triangle we find the snapshot allowance at which the required rate drops from divergent to vanishing as persistence grows. In continuous time with ordinary reversal, six states reproduce a binary sensor record more cheaply than any five.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work.
+The authors take responsibility for every claim (see How this work was done).\\[2pt]
+Archive and programs: \href{https://doi.org/10.5281/zenodo.25502521}{doi:10.5281/zenodo.25502521}.\\
+First deposited there on \mbox{21~December~2026}.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Hidden Markov processes, time reversal, relative entropy, entropy production\par
+\noindent\textit{2020 MSC}\quad 60G10, 60J10, 60J27, 94A17, 82C05\par}
+\par\medskip
+\clearpage
+{\small\tableofcontents}
+\input{introduction}
+\input{setting}
+\input{results}
+\part{What the law determines}
+\input{windows}
+\input{formula}
+\input{calibration}
+\part{What reversal divergences miss}
+\input{blocks}
+\input{streams}
+\input{logarithmic}
+\input{shares}
+\part{Two constraints on a hidden mechanism}
+\input{triangle}
+\input{alternating}
+\input{residual}
+\input{certificate}
+\input{minimality}
+\input{levels}
+\input{discussion}
+\appendix
+\input{sparse}
+\input{checks}
+\input{references}
+\end{document}

@@ -1,0 +1,100 @@
+\section{Any fixed number of samples can look independent}\label{sec:sparse}
+
+We give the second pair in \Tref{th:windows}. A long interval can
+detect a directional parity constraint even when the joint law at
+any prescribed number of sites is independent of their spacings.
+
+\begin{definition}[Words with a biased parity]\label{def:sparse}
+For $L\ge\max(4,k+2)$ number the signs of a word from $0$ to $L-1$.
+Use the uniform law subject to $\prod_{j\ne1}w_j=+1$ with probability
+$1-\eps$, and the uniform law of opposite parity with probability
+$\eps$. Choose rational $0<\eps,\eta<1/2$. Store the word and a phase,
+displaying its sign at that phase. With probability $1-\eta$ advance
+one place, drawing an independent word on wraparound. With probability
+$\eta$ reset to an independent word and a uniform phase.
+\end{definition}
+
+\begin{lemma}[Marginals and reversal]\label{lem:parity}
+The product of word law and uniform phase is stationary. The matrix
+is positive rational. At any $k$ distinct times the signs are
+independent fair signs. The reversed process has the same description
+with the omitted index changed to $L-2$.
+\end{lemma}
+\begin{proof}
+Advance and reset each preserve the stated law, and reset reaches
+every state with positive probability. Given reset flags, boundaries
+and phases, observations in any one draw pick distinct coordinates.
+At most $k$ of them leave a participating sign free to enforce either
+parity. All choices thus have the same number of completions,
+independently across draws. The stationary reverse of advance
+decrements the phase and draws a fresh word at the backward wrap.
+Reset is its own stationary reverse. Reflecting the phase and word
+restores forward advance and moves the omitted index as claimed.
+\end{proof}
+
+\begin{lemma}[A test that covers every phase]\label{lem:paritytest}
+In $T=(2L+1)L$ readings starting at zero select length-$L$ words
+at $j_d=L+2Ld+d$, $0\le d<L$. Let $E$ be the event that all selected
+words have product $-1$ when omitting index $L-2$. The forward
+probability and the reversed probability given any preceding
+positive-probability history satisfy
+\[
+ \Prob(E)\ge p_*=\frac{(1-\eta)^{T-1}(1-\eps)^{2L+1}}{L\,2^L},
+ \qquad \Prob_{\rev}(E\mid\text{history})\le q_*=(T-1)\eta+\eps .
+\]
+\end{lemma}
+\begin{proof}
+All indices fit, since $j_{L-1}+L=T-1$. Forward, start at phase
+zero, exclude resets and require positive forward parity on all
+$2L+1$ draws. Each test uses its own one or two draws. At offset
+zero the tested subset differs from the constraint. At a positive
+offset both endpoints participate, hence both draws contribute.
+At least one nonempty part is shorter than $L-1$. Under the constraint
+every nonempty subset other than the full constrained set has fair
+parity. Flip the omitted sign if included, or flip two participating
+signs on different sides of the subset. Thus the tests are independent
+fair parities on this event.
+
+Backward, condition also on the initial state. Resets have total
+probability at most $(T-1)\eta$. Without them, one tested start
+must align with a fresh word, since the starts cover all residues and
+skip the initial word. Its reversed parity is negative with probability
+$\eps$, regardless of the preceding history.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.39cm]
+\foreach \i in {0,...,9}\draw[ink!45] (4*\i,-.22)--(4*\i,.26);
+\draw[ink!60] (0,0)--(36,0);
+\foreach \d in {0,...,3}{
+ \pgfmathtruncatemacro{\jj}{4+9*\d}
+ \draw[sea,line width=2.1pt] (\jj,0)--(\jj+4,0);
+ \node[above,note] at (\jj+2,.34) {$d=\d$};
+ \fill[rust] (\jj+2.5,0) circle (2.3pt);
+}
+\end{tikzpicture}
+\caption{At $L=4$ the test intervals start at $4,13,22,31$.
+Ticks mark boundaries at initial phase zero. The dots mark the
+omitted sign of each test.}\label{fig:parity}
+\end{figure}
+
+\begin{proposition}[Arbitrary spacings]\label{prop:sparse}
+For any $M<\infty$ the process of Definition~\ref{def:sparse} can
+have $M<V_A<\infty$ for all $A$, including $A=\infty$.
+\end{proposition}
+\begin{proof}
+Choose $q_*<1$. Apply the chain rule to $m$ successive segments of
+length $T$, using the event in \Lref{lem:paritytest} in each
+conditional divergence. The mean forward conditional probability
+is $\Prob(E)$ by stationarity, so \eqref{eq:binary} gives
+\[
+ d_{mT}\ge m[p_*\log(1/q_*)-\log2],\qquad
+ V_\infty\ge [p_*\log(1/q_*)-\log2]/T .
+\]
+The second inequality follows from \Pref{prop:total} as $m\to\infty$.
+Set $\eta=\eps$ and decrease them to zero through rationals at fixed
+$L$. Then $p_*$ has a positive limit and $q_*$ tends to zero.
+Ordinary reversal gives a finite rate and zero snapshot cost by
+positivity. Compare with independent fair signs, generated even on
+the same states by using fair parity, with least rate zero.
+\end{proof}

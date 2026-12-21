@@ -1,0 +1,225 @@
+\section{Persistent motion separates visible and hidden rates}\label{sec:triangle}
+
+We return to the six-state process of Definition~\ref{def:triangle}.
+It uses one hidden sign at each of three positions. The proof of
+\Tref{th:triangle} begins with bounds at positive refresh probability.
+The run count bounds every visible window. A test on three positions
+bounds the rate of any lift with zero snapshot asymmetry. Splitting
+the plus sign gives a family of upper bounds. We then use four positions
+and a redistribution of rare moves to obtain the numerical interval.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\foreach \i/\x/\y in {0/0/2.4,1/1.75/0,2/-1.75/0}
+ \node[vertex] (n\i) at (\x,\y) {$\i$};
+\foreach \i/\j in {0/1,1/2,2/0}{
+ \draw[flow,sea] (n\i) to[bend left=15] (n\j);
+ \draw[flow,rust] (n\j) to[bend left=10] (n\i);}
+\node[note] at (0,-1.05) {observed position};
+\node[card] (a) at (4.15,2) {type 1\\$+,\,a$};
+\node[card] (b) at (7.5,2) {type 2\\$-,\,q$};
+\node[card] (c) at (5.825,0) {type 3\quad $+,\,w$};
+\draw[pair,{Stealth}-{Stealth}] (a)--node[above,note] {$\theta$}(b);
+\draw[flow] (c.10) .. controls +(1.0,.42) and +(1.0,-.42) .. node[right,note] {$\theta$} (c.350);
+\node[note] at (5.825,-1.05) {hidden types at each position};
+\end{tikzpicture}
+\caption{Clockwise and counterclockwise moves have distinct increments.
+In the split realization reversal exchanges two types and fixes the
+remaining plus type. Its mass $w$ tends to zero as the allowance rises
+to $J$.}\label{fig:triangle}
+\end{figure}
+
+\subsection{A run of many steps can reveal just one sign}
+
+\begin{lemma}[Revealed refresh times]\label{lem:runs}
+For all $m\ge1$,
+\[
+ D_m\le(1-\eps)[1+(m-1)\eps]J.
+\]
+At fixed $p$, for sufficiently small $\eps$ the supremum $B$ equals
+\[
+ D_1=(1-\eps)(p-q)\log\frac{(1-\eps)p+\eps/3}{(1-\eps)q+\eps/3}.
+\]
+\end{lemma}
+\begin{proof}
+Reveal which edges refresh, reversing their order with the window.
+The flags themselves have the same law. Conditional on them, each run
+of nonrefresh edges starts with a fresh uniform position and an
+independent sign. A run of positive length reveals that sign, costing
+$J$ under reversal, regardless of its length. Isolated positions cost
+zero. A run starts on the first edge with probability $1-\eps$ and
+on each later edge with probability $\eps(1-\eps)$. Average over the
+flags and erase them by \Lref{lem:info}.
+
+A refresh increment is uniform independently of the signs, since the
+new position is uniform. This gives the formula for $D_1$. For $m\ge2$
+the normalized upper bound is at most $(1-\eps^2)J/2$, while
+$D_1\to J>0$ as $\eps\downarrow0$ at fixed $p$.
+\end{proof}
+
+For the next two tests, denote the probability of a forward increment
+word $v$ by $P(v)$. In any lift let $g_i$ and $h_i$ denote the
+probabilities of an incoming and outgoing plus increment given state
+$i$. Both increments are read in the forward direction. These are the
+plus coordinates of the conditional distributions in \Lref{lem:pred}.
+Set $r=P(+)$ and let $\delta_+$ be the probability that the two plus
+indicators differ.
+
+\begin{lemma}[Three positions]\label{lem:three}
+For any stationary triangle display with $r>1/2$,
+\[
+ V_0\ge(2r-1)\log(1/\delta_+)-\log 2.
+\]
+In Definition~\ref{def:triangle}, $r=(1-\eps)p+\eps/3$ and
+$\delta_+\le2\eps$.
+\end{lemma}
+\begin{proof}
+Conditional independence gives
+\[
+ \delta_+=\E[g(1-h)+h(1-g)]\ge\E[g(1-g)],
+\]
+because the integrand on the left is at least $\min(g,1-g)$.
+At zero budget $\pi=\nu$. Test a plus edge by accepting with
+probability $g_{\theta i}$ at its starting state $i$. Under $F$
+the acceptance probability is $\E[h_i g_{\theta i}]\ge2r-1$ by
+$uv\ge u+v-1$. Under $F^\dagger$ it equals
+$\E[g_i\Prob(\text{incoming minus}\mid X_0=i)]$, at most
+$\E[g_i(1-g_i)]$. Apply \eqref{eq:binary} and \Pref{prop:total}.
+In the given process two nonrefresh steps agree, proving the last bound.
+\end{proof}
+
+\subsection{Splitting the common direction}
+
+\begin{definition}[Split signs]\label{def:split}
+Write $a=a(A)$ and give the types $1,2,3$ masses
+$\tau=(a,q,w)$ and directions $(+,-,+)$ at each uniform position.
+Delete type 3 when $w=0$. The reversal exchanges 1 and 2 and fixes 3.
+A nonrefresh step follows the direction and keeps the type, while a
+refresh redraws the type and position independently from stationarity.
+For increment $d$ use the matrix of joint flows summed over position
+\begin{equation}\label{eq:split}
+ F_d(i,j)=\tau_i\left[(1-\eps)\one_{\{i=j,\,d=\mathrm{dir}(i)\}}
+                              +\eps\tau_j/3\right].
+\end{equation}
+Thus the transition probability from position $x$, type $i$ to position
+$x+d$, type $j$ is $F_d(i,j)/\tau_i$.
+\end{definition}
+
+\begin{lemma}[Split-sign bound]\label{lem:split}
+The split lift realizes the required record with $\scost=j(a,q)\le A$ and
+\[
+ V_A\le\sigma\le \eps j(a,q)+
+ w(1-\eps)\log\!\left(1+\frac{3(1-\eps)}{\eps w}\right),
+\]
+with the last term zero for $w=0$. Along the sequence in \Tref{th:triangle},
+$B\to0$ and $V_0\sim2k\log 2$.
+\end{lemma}
+\begin{proof}
+Forgetting the split gives the original sign process with the same
+increments. The snapshot formula follows by exchanging the two weights.
+On paired rows the deterministic moves agree with the reversed kernel.
+Revealing the refresh flag therefore bounds the row divergence by
+$\eps j(a,q)$. On the fixed row the other types contribute exactly
+$\eps j(a,q)$. The two destinations of the fixed type at increments
+$+,-$ exchange probabilities $1-\eps+\eps w/3$ and $\eps w/3$.
+Their paired charge gives the logarithm.
+
+For $p=1/2+1/k$ and $\eps=2^{-k^2}$,
+\[
+ B\le J=\frac2k\log\frac{k+2}{k-2}\longrightarrow0 .
+\]
+At $A=0$ one has $w=2/k$. The displayed upper bound divided by
+$2k\log2$ tends to one. By \Lref{lem:three} the lower bound is at least
+$(2/k-O(2^{-k^2}))(k^2-1)\log 2-\log 2$ for all sufficiently large $k$.
+This gives the same limit directly from finite inequalities.
+\end{proof}
+
+\begin{lemma}[Redistributing rare moves]\label{lem:redirect}
+In the submatrix on types $1,3$ of each $F_d$ one may add
+\begin{equation}\label{eq:shift}
+ t_d\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\end{equation}
+whenever the resulting flows are nonnegative. This preserves the law,
+the weights and the snapshot cost. Choosing only
+$t_-=\eps(1-\eps)aw/3$ gives, at fixed $p$ as $\eps\downarrow0$,
+\[
+ V_A\le w\log\frac3{p\eps}+O_p\big(\eps(1+L)\big)
+ \qquad\text{uniformly in }A\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+The change has zero row and column sums for each increment. Moreover,
+both affected types have the same sign, so the transition law after
+merging them is unchanged in every row. In the indicated shift the
+decreased entries become $\eps^2aw/3$. In type 3 the minus move to
+itself now has row probability $v=\eps(p-\eps a)/3$, opposite
+$u=1-\eps+\eps w/3$. The two terms contribute
+\[
+ w(u-v)\log(u/v)=w\log(3/(p\eps))+O_p(\eps(1+L)).
+\]
+Here $p-\eps a\ge p(1-\eps)$ and $0\le w\le p$, uniformly in the budget.
+
+For clarity, the reversed row entry at $i,j,d$ is
+$F_{-d}(\theta j,\theta i)/\tau_{\theta i}$. The deterministic paired
+entries have ratios $1+O_p(\eps)$. After factoring the destination
+weight from each remaining row entry, the unmodified background is
+$\eps/3$, the reduced one $\eps^2/3$, and the increased type-1 diagonal
+background is $\eps[1+(1-\eps)w/a]/3$. Thus ratios of backgrounds
+cost $O_p(1+L)$ in absolute logarithm. Ratios of paired destination
+weights lie in $[q/p,p/q]$, and type 3 is fixed. The remaining forward
+mass is $O_p(\eps)$. This estimate is independent of small positive
+$w$ and applies after deletion at $w=0$.
+\end{proof}
+
+\subsection{Four positions narrow the interval at positive refresh}
+
+\begin{proposition}[A four-position test]\label{prop:four}
+At zero snapshot budget, for $t\ge0$ set
+\[
+ h_0=3P(++)-1-P(+),\quad
+ u_0=P(+-+),\quad v_0=P(+-)+P(-+).
+\]
+Every stationary triangle display satisfies
+\begin{align*}
+ V_0\ge{}& h_0(t+1-e^{-t})-u_0(t+e^t-1)\\
+          &{}-v_0(t/2+e^{t/2}-1).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Given the endpoints of an edge, mark them independently with probabilities
+$m_i=g_i h_i g_{\theta i}h_{\theta i}$ at state $i$. Marking is
+invariant under $\theta$. Denote the forward probabilities of plus
+with two marks and exactly one mark by $G,H$, respectively, and those
+for minus by $U',V'$. We claim
+\[
+ G+H/2\ge h_0,\qquad U'\le u_0,\qquad V'\le v_0 .
+\]
+Indeed $\E m_i\ge2\E(g_i h_i)-1=2P(++)-1$ since $\pi=\nu$.
+The marked probability missing a plus at each specified end is at most
+$P(+)-P(++)$, using $m_i\le g_i,h_i$. Averaging the two endpoints
+proves the first bound. On a minus edge $i\to j$ use $m_i m_j\le g_i h_j$
+and the Markov property to obtain $U'\le P(+-+)$. Similarly
+$m_i+m_j\le g_i+h_j$ gives the other upper bound.
+
+Use a score $t$ on plus with two marks, $t/2$ on plus with one,
+the opposite values on minus and zero otherwise. Under reversal the
+scores change sign, since the same conditional marking is used.
+The second bound in \eqref{eq:var} gives the stated expression by
+$1-e^{-t/2}\ge(1-e^{-t})/2$ and the three inequalities above.
+\end{proof}
+
+\begin{corollary}[Finite interval]\label{cor:numbers}
+For $p=3/4$ and $\eps=2^{-16}$ the numerical inequalities in
+\Tref{th:triangle} hold.
+\end{corollary}
+\begin{proof}
+Use $t=2\log415$ in \Pref{prop:four}. For the zero-budget upper
+bound take $a=q=1/4$, $w=1/2$ and apply \eqref{eq:shift} with
+\[
+ (t_+,t_-,t_0)=\frac{\eps}{24}(-3/8,1-\eps,0).
+\]
+Both changed diagonal plus entries remain positive and the reduced
+minus entries are $\eps^2aw/3$. The paired lift at $A=J$ uses $a=p$.
+The rational enclosures in Appendix~\ref{sec:checks} give the three
+rate comparisons. Finally $B\le J=(\log3)/2<0.55$ by \Lref{lem:runs}.
+\end{proof}

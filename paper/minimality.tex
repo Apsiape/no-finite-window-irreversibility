@@ -1,0 +1,180 @@
+\section{Five states cannot improve the four-rate minimum}\label{sec:minimum}
+
+We now allow all finite networks satisfying Assumptions~\ref{ass:common}
+and~\ref{ass:ct}. Throughout this section $\mu>s$ and the target is
+$P(a,b,c,d)$. The rank lemma forces a two-dimensional space on each
+sign, after reversing the competitor if necessary. The merging lemma
+then reduces the problem to a four-cycle. Its two signs can have
+different rates, so the last step is an optimization over both signs.
+
+\subsection{Small realizations admit the hazard description}
+
+\begin{lemma}[Rank on each sign]\label{lem:rank}
+For a realization, let $W'$ range over words in $Q,D_+,D_-$, including
+the empty word. On sign $z$ consider the two spans
+\[
+ \mathcal U_z=\operatorname{span}\{D_zW'\one\},\qquad
+ \mathcal R_z=\operatorname{span}\{\pi W'D_z\}.
+\]
+The matrix of row-column pairings has rank two on each sign. Each sign
+therefore contains at least two states. If there are at most five states,
+one may arrange $\dim\mathcal U_+=\dim\mathcal U_-=2$ by reversing
+the stationary realization if necessary. This preserves its cost and law.
+\end{lemma}
+\begin{proof}
+The law gives all scalar word evaluations $\pi W'\one$. Take one-sided
+mixed derivatives in the time gaps at zero in the cylinders of
+\Lref{lem:criterion}. Higher derivatives give powers of $Q$, summing
+labels inserts identities, and setting a gap to zero allows adjacent
+projectors. Conversely the exponential series recovers all cylinders.
+In particular all pairings are determined by the target.
+
+The target has two states per sign, giving rank at most two. Restrict
+the rows $\pi,\pi C$ and the columns $\one,g$ to the sign. The resulting
+minor is $G/2$ by \eqref{eq:inter} and sign symmetry, with determinant
+$-\Delta^2/4$. Each entry is a linear combination of word evaluations.
+This proves the rank claim without a symmetry hypothesis on the competitor.
+
+If a sign has three states, at least one of the two spans there has
+dimension two. Two full spans would pair with rank three. On a
+two-state sign both dimensions are two. There is at most one three-state
+sign. Replacing $Q$ by $\Pi^{-1}Q^\tr\Pi$ with $\Pi=\diag(\pi)$
+interchanges the dimensions, since the projectors commute with $\Pi$
+and transposition reverses words. Fluxes transpose, and by
+\Lref{lem:sym} the reversed display still has the target law.
+\end{proof}
+
+\begin{lemma}[Merging states with a common switch destination]\label{lem:merge}
+Every finite-cost competitor with at most five states reduces, without
+increasing cost, to a four-cycle with two distinct hazards on each sign,
+matched across signs by reciprocal products $s^2$.
+\end{lemma}
+\begin{proof}
+Use the orientation of \Lref{lem:rank}. On either sign the restrictions
+of $\one,g$ form a basis of the column space, separated by the two
+rows of the minor. The restrictions of $Cg-s^2\one$ and
+$Qg-S(\mu\one-g)$ belong to that space. Their pairings with the two
+rows vanish by word equality with the target. Thus both vector
+identities in \eqref{eq:inter} actually hold. The initial conditions
+follow from scalar word evaluations.
+
+Call a two-state sign $+$ and write $X=Q_{+,-}$ and $Y=Q_{-,+}$.
+The action of $C^2$ on $\one,g$ gives $XY=s^2 I_2$. The two
+nonnegative matrices have transposed supports by finite cost. A state
+of sign $-$ with two switch neighbours would make an off-diagonal
+entry of $XY$ positive. Every state has a switch by $Cg=s^2\one$,
+so each minus state has exactly one plus neighbour. Its hazard equals
+$s^2$ divided by that neighbour's hazard. Both groups occur.
+
+Merge minus states with the same neighbour. They have identical switch
+rates and the same total rate to the other minus group, by
+\eqref{eq:drift} and the distinct hazards. Hence $Q$ preserves
+group-constant columns, with the action of a four-state generator.
+Summing stationary masses gives its stationary law, and the group map
+preserves the display. For each pair of groups the log-sum inequality
+in the two directions bounds the new charge by the sum of old charges.
+One also discards nonnegative within-group terms.
+
+The mean on each sign is $\mu$, strictly between its two hazards.
+For a low hazard $\xi<\mu$, $\phi(\xi)>\phi(\mu)=\Delta^2$ since
+$h>\mu$. Its rate to the high state is positive by \eqref{eq:drift}.
+Reciprocity supplies the reverse edge. The matching reverses the order
+of hazards, leaving exactly the four-cycle of \Fref{fig:asym}.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[vertex] (x) at (0,1.8) {$x$};
+\node[vertex] (y) at (5,1.8) {$y$};
+\node[vertex] (u) at (5,0) {$u$};
+\node[vertex] (v) at (0,0) {$v$};
+\draw[flow] (x)--node[above,note] {sign $+$}(y);
+\draw[flow] (u)--node[below,note] {sign $-$}(v);
+\draw[flow,sea] (y)--node[right,note] {$yu=s^2$}(u);
+\draw[flow,sea] (v)--node[left,note] {$xv=s^2$}(x);
+\node[note] at (2.5,.9) {$x<\mu<y,\quad u<\mu<v$};
+\end{tikzpicture}
+\caption{After merging, vertices are labelled by switching hazards.
+The arrows specify the orientation for the current. Every edge also
+has a positive reverse rate.}\label{fig:asym}
+\end{figure}
+
+\subsection{The asymmetric cycle has its minimum at symmetry}
+
+\begin{lemma}[Current and product of rate ratios]\label{lem:cycle}
+Use \Fref{fig:asym}, write $I$ for the common oriented current and
+$\mathcal R$ for the product of forward rates divided by that of
+backward rates. Put
+\[
+ \rho=d_0/c_0,\quad z(\xi)=\sqrt\rho\,\frac{\xi-c_0}{d_0-\xi},
+ \qquad z_1=z(x),\quad z_2=z(u).
+\]
+Then $R_0z_i^2<1$ and
+\begin{equation}\label{eq:cycle}
+ \frac{2I}{\Delta}=\frac{1+z_1z_2}{1-z_1z_2},\qquad
+ \mathcal R=R_0^2\prod_{i=1}^2\frac{1-z_i^2/R_0}{1-R_0z_i^2},
+ \qquad \sigma=I\log\mathcal R.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The plus masses are $(y-\mu,\mu-x)/(2(y-x))$ and its internal
+rates are $\phi(x)/(y-x),-\phi(y)/(y-x)$ by \eqref{eq:drift}.
+The minus expressions replace $(x,y)$ by $(u,v)$. Subtracting
+stationary fluxes on the edge $y\to u$ and multiplying rates gives
+\[
+ 2I=\frac{\mu(s^2+xu)-s^2(x+u)}{s^2-xu},\qquad
+ \mathcal R=\prod_{i=1}^2
+        \frac{-s^2\phi(\xi_i)}{\xi_i^2\phi(s^2/\xi_i)} .
+\]
+Here $(\xi_1,\xi_2)=(x,u)$. Stationarity
+makes all currents equal, and the stationary weights cancel in the
+cycle product.
+
+For $t=z(\xi)/\sqrt\rho$, one has
+$\xi=(c_0+d_0t)/(1+t)$ and $s^2/\xi=(d_0+c_0\rho t)/(1+\rho t)$.
+The polynomials after substitution are
+\begin{align*}
+ (1+t)^2\phi(\xi)&=(d_0-c_0)(a_0-b_0t^2),\\
+ (1+\rho t)^2\phi(s^2/\xi)&=(d_0-c_0)(-b_0+a_0\rho^2t^2).
+\end{align*}
+The second is negative because the high state has a positive rate back.
+This gives the domain and the product in \eqref{eq:cycle}. In the
+current expression, multiplying numerator and denominator by
+$(1+t_1)(1+t_2)$ gives respectively
+$c_0(d_0-c_0)\Delta(1+\rho t_1t_2)$ and
+$c_0(d_0-c_0)(1-\rho t_1t_2)$, as asserted.
+\end{proof}
+
+\begin{proposition}[Optimal four-cycle]\label{prop:cycle}
+The cost in \eqref{eq:cycle} is at least $U$. Equality requires
+$x=u=c_0$.
+\end{proposition}
+\begin{proof}
+When $z_1z_2\ge0$ both factors in the product are at least one and
+$2I\ge\Delta$. Equality requires both $z_i=0$. For $z_1z_2<0$
+write $t=|z_1z_2|<1/R_0$. The expansion
+\[
+ f(v)=\log\frac{1-v/R_0}{1-R_0v}
+     =\sum_{l\ge1}\frac{R_0^l-R_0^{-l}}l\,v^l,\quad 0\le v<1/R_0
+\]
+has positive coefficients. The arithmetic-geometric mean inequality
+term by term gives $f(z_1^2)+f(z_2^2)\ge2f(t)$. Consequently
+\[
+ \frac{\sigma}{\Delta}\ge
+ \frac{1-t}{1+t}\log\frac{R_0-t}{1-R_0t}
+ =\frac{2}{m}\at(mr)>\log R_0 ,
+ \quad r=\frac{R_0-1}{R_0+1},\quad m=\frac{1+t}{1-t}.
+\]
+Indeed $r<mr<1$ and $\at(v)/v$ is strictly increasing there by its
+positive power series.
+\end{proof}
+
+\begin{proof}[Proof of the first part of \Tref{th:sensor}]
+\Lref{lem:rank} excludes three states. \Lref{lem:merge} and
+\Pref{prop:cycle} bound all finite-cost competitors through five
+states. Lemmas~\ref{lem:canonical} and~\ref{lem:sym} give attainment.
+Propositions~\ref{prop:cert} and~\ref{prop:neighbour} give the strict
+improvements. In Corollary~\ref{cor:slice}, $U=\Delta\log R_0\to\infty$
+at fixed $c$ as $b\downarrow0$, so the limiting ratio $6/7$ gives
+the claimed unbounded difference.
+\end{proof}

@@ -1,0 +1,182 @@
+\section{The display forces the residual rate at the threshold}\label{sec:residual}
+
+The additive error in \eqref{eq:mainC} can exceed the entire answer
+when $w$ is small. For $A\ge J$ we recover the first nonzero order
+from the display itself. We compare the hidden log likelihood with a
+visible score. Except at the two ends, a single isolated refresh leaves
+enough information to reconstruct the large part of that likelihood.
+Pairs of nearby refreshes account for the remaining error.
+
+\begin{lemma}[Sign reversal]\label{lem:paired}
+On the original six states exchange signs at fixed position. Write
+\[
+ b_*=\log(p/q),\qquad
+ \ell=\log\frac{1-\eps+\eps p/3}{1-\eps+\eps q/3}.
+\]
+The snapshot term is $J$. For signs $s_0,\ldots,s_m\in\{1,-1\}$ and
+increments $d_i\in\{1,-1,0\}$, the hidden log likelihood ratio is
+\begin{equation}\label{eq:Z}
+ Z=\frac{b_*}{2}(s_0+s_m)
+  +\sum_{i=1}^m\one_{\{s_{i-1}=s_i\}}s_i
+  \begin{cases}
+     \ell,&d_i=s_i,\\
+     b_*,&d_i\ne s_i .
+  \end{cases}
+\end{equation}
+The rate of this lift is
+\[
+ S_\eps=(p-q)\big[(1-2\eps/3)\ell+2\eps b_*/3\big]
+ =\eps\left(\frac{(p-q)^2}{3}+\frac{2J}{3}\right)+O_p(\eps^2)
+\]
+as $\eps\downarrow0$ at fixed $p$.
+\end{lemma}
+\begin{proof}
+The reversed transition matrix keeps the deterministic move and uses
+the swapped sign weights at refresh. A change of sign gives row log
+ratio $b_*s_i=b_*(s_i-s_{i-1})/2$. These terms telescope with the
+initial ratio $b_*s_0$. When the sign stays, a matching increment
+gives $s_i\ell$ and either other increment gives $s_i b_*$. This
+proves \eqref{eq:Z}. The boundary term has expectation $J$. The signed
+mass of unchanged signs with matching move is
+$(1-\eps)(p-q)+\eps(p^2-q^2)/3$ and that with another move is
+$2\eps(p^2-q^2)/3$. This gives the exact rate and
+$\ell=\eps(p-q)/3+O_p(\eps^2)$ gives its expansion.
+\end{proof}
+
+\begin{definition}[A score from increments]\label{def:score}
+For $m\ge1$ define the visible score
+\[
+ T=\frac{b_*}{2}(d_1+d_m)+\ell\sum_{i=1}^m d_i
+   +b_*\sum_{i=2}^{m-1}d_{i-1}\one_{\{d_{i-1}=d_{i+1}\ne d_i\}} .
+\]
+Let $U_i$ be the independent refresh indicators. Write
+$N_2=\sum_{1\le i<j\le m,\ j-i\le2}U_iU_j$ for the number of close
+pairs of refreshes.
+\end{definition}
+
+\begin{lemma}[Local error]\label{lem:local}
+For every history of the six-state process,
+\begin{equation}\label{eq:local}
+ |Z-T|\le2b_*(U_1+U_m)+3b_*N_2+2\ell\sum_i U_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficients of $\ell$ agree on nonrefresh steps. On a refresh
+the difference has magnitude at most two. Compare next the coefficients
+of $b_*$. Each endpoint comparison costs at most one unit if the edge
+refreshes, zero otherwise. A true interior-sum term at either boundary
+is omitted in $T$ and costs at most one further unit on a refresh.
+Counting both endpoints also covers a single step.
+
+At an interior refresh with clean neighbours, the preceding and
+following increments give the old and new signs exactly. The marker
+in $T$ therefore equals the true contribution. At a clean centre the
+true contribution vanishes. A nonzero spurious marker there requires
+two refreshing neighbours, a pair at distance two.
+
+For a refreshing centre with one refreshing neighbour, the other
+neighbour fixes one sign. If both true term and marker are nonzero
+they have this same sign, so the error is at most one unit. With two
+refreshing neighbours it is at most two units. Charge one per incidence
+with an adjacent refreshing edge. An adjacent pair has at most two
+incidences and a distance-two pair at most one clean centre. This is
+bounded by the pair term in \eqref{eq:local}.
+\end{proof}
+
+\begin{lemma}[Exponential control]\label{lem:mgf}
+At fixed $p$ as $\eps\downarrow0$, uniformly for every $m\ge1$,
+\[
+ \E|Z-T|\le\log\E\exp|Z-T|=O_p(\eps+m\eps^2).
+\]
+\end{lemma}
+\begin{proof}
+Split the pairs of a given distance $d=1,2$ by the parity of
+$\lfloor i/d\rfloor$ for the starting index $i$. Within each of the
+four groups the pairs are disjoint. Their indicators are independent
+Bernoulli variables of mean $\eps^2$. Use H\"older's inequality with
+exponent seven on these groups, the two boundary variables separately
+and the single-refresh sum. For $n$ independent Bernoulli variables of
+mean $r$ the logarithm of the moment generating function of their sum
+at $t\ge0$ is $n\log(1+r(e^t-1))\le nr(e^t-1)$. Thus each pair group
+costs $O_p(m\eps^2)$ after multiplying its exponent by seven. The
+endpoints cost $O_p(\eps)$ each, and the single-refresh sum costs
+$O_p(m\eps^2)$ since $e^{14\ell}-1=O_p(\eps)$. No independence between
+groups is required. Jensen's inequality gives the first inequality.
+\end{proof}
+
+\begin{proposition}[Visible divergence to first order]\label{prop:visible}
+At fixed $p$, for all sufficiently small $\eps$ and all $m\ge1$,
+\[
+ J+mS_\eps-C_p(\eps+m\eps^2)\le D_m\le J+mS_\eps
+\]
+with $C_p<\infty$ independent of $m$. In particular,
+$S_\eps-C_p\eps^2\le V_A$ for every finite $A$ and $V_A\le S_\eps$
+for $A\ge J$.
+\end{proposition}
+\begin{proof}
+\Pref{prop:total} bounds $D_m$ from above. By \eqref{eq:var} and
+the fact that $T$ is visible,
+\[
+ D_m\ge\E T-\log\E_{\rev}\exp T
+       =\E T-\log\E\exp(T-Z).
+\]
+Here $\E_{\rev}$ uses the reversed hidden path law, so the equality
+is a change of measure. Apply \Lref{lem:mgf} and
+$\E Z=J+mS_\eps$. For the rate bound use $D_m\le A+mV_A$, divide by
+$m$ and let $m\to\infty$ at fixed $\eps,A$. The sign-reversing lift
+is admissible as soon as $A\ge J$.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{th:triangle}]
+\Lref{lem:runs} bounds every window. \Pref{prop:uniform} gives
+\eqref{eq:mainC} and \Pref{prop:visible} with \Lref{lem:paired} gives
+\eqref{eq:mainres}. \Lref{lem:split} supplies the sequence with
+vanishing $B$, and Corollary~\ref{cor:numbers} supplies the finite
+comparison.
+\end{proof}
+
+\subsection{How much shortfall from the threshold is tolerable}
+
+\begin{corollary}[Moving allowances]\label{cor:move}
+At fixed $p$, $V_A/L$ converges uniformly in $A\ge0$ to $w(A)$
+as $\eps\downarrow0$. The limit is strictly convex for $0<A<J$ and
+zero for $A\ge J$. At each $0<A<J$, every subgradient of $V_A/L$
+converges to
+\[
+ -\frac1{\log(a(A)/q)+1-q/a(A)}.
+\]
+Set $d_p=\log(p/q)+1-q/p$. If $(J-A)_+L\to s<\infty$ then
+$V_A\to s/d_p$. If $(J-A)_+L\to\infty$ then $V_A\to\infty$.
+\end{corollary}
+\begin{proof}
+Divide \eqref{eq:mainC} by $L$. The map $a\mapsto j(a,q)$ has
+derivative $\log(a/q)+1-q/a$, strictly increasing from zero. Inversion
+on $(q,p)$ gives the displayed derivative of $w$ and strict convexity.
+For each interior budget, convexity from \Pref{prop:total} bounds any
+subgradient between the two secant slopes to nearby fixed budgets.
+Take limits in $\eps$ first and then shrink the secants.
+
+Taylor expansion at $a=p$ gives
+$w=(J-A)_+/d_p+O_p((J-A)_+^2)$ as $(J-A)_+\to0$. Also
+$w\ge(J-A)_+/d_p$ by the upper derivative bound on $[q,p]$.
+Insert these estimates in \eqref{eq:mainC} to obtain both limits.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=12cm,y=6.3cm]
+\draw[flow] (0,0)--(.77,0) node[right,note] {$A$};
+\draw[flow] (0,0)--(0,.64) node[above,note] {$w$};
+\draw[ink!45,dashed] (.549306,0)--(.549306,.49);
+\draw[sea,very thick,domain=.25:.75,samples=101,variable=\t]
+ plot ({(\t-.25)*ln(4*\t)},{.75-\t});
+\draw[sea,very thick] (.549306,0)--(.73,0);
+\node[below,note] at (.549306,-.02) {$J=\tfrac12\log 3$};
+\node[left,note] at (0,.5) {$1/2$};
+\node[below left,note] at (0,0) {$0$};
+\fill[rust] (.173287,.25) circle (2pt);
+\node[above right,note] at (.173287,.26) {$(\tfrac14\log 2,\tfrac14)$};
+\end{tikzpicture}
+\caption{Limiting rate divided by $\log(1/\eps)$ at $p=3/4$.
+The curve is parametrized by $A=(a-1/4)\log(4a)$ and $w=3/4-a$.
+The unscaled rate beyond $J$ is of order $\eps$.}\label{fig:curve}
+\end{figure}

@@ -1,0 +1,263 @@
+\section{Alternating words determine the constant term}\label{sec:alternating}
+
+The visible event of two different directions already identifies the
+logarithmic scale. To get the additive constant we need to know how
+often a hidden state with a reliable plus prediction can support a
+minus move and still return to a reliable plus prediction. Long
+alternating words test just this constraint. We first handle budgets
+approaching the threshold, then isolate the states with two plus
+predictions, and finally compare an auxiliary path on those states
+with an actual visible word.
+
+In this section $p$ is fixed, $\eps\downarrow0$ and $A$ may vary.
+Errors are independent of hidden dimension. We use $o(1)$ along
+the specified sequence, keeping each auxiliary word length fixed
+until the final limit.
+
+\subsection{The block bound near the threshold}
+
+\begin{lemma}[Stability of the retained mass]\label{lem:stability}
+Suppose $u,v\ge0$, $u\le p+C\eps$, $v\le q+C\eps$ and
+$j(u,v)\le A$. Then $u\le a(A)+O_{p,C}(\eps)$, uniformly in $A$.
+For the single increment as label,
+\[
+ p'=(1-\eps)p+\eps/3,\quad q'=(1-\eps)q+\eps/3,\quad
+ \delta=\tfrac23(2\eps-\eps^2),
+\]
+\[
+ \Psi_\rho(s)=j(\max(p'-s,q'),q'),\qquad s_\rho(A)\ge w-O_p(\eps).
+\]
+\end{lemma}
+\begin{proof}
+Take $\eta=\min\{p/(p+C\eps),q/(q+C\eps)\}$ for $C\ge0$.
+Then $\eta=1-O_{p,C}(\eps)$, $\eta u\le p$, $\eta v\le q$ and
+$j(\eta u,\eta v)=\eta j(u,v)$. If $\eta u>q$, increasing $\eta v$
+to $q$ decreases this charge, so $\eta u\le a(A)$. For $\eta u\le q$
+the conclusion holds directly.
+
+When either of two successive increments refreshes, one of the two
+increments is uniform independently of the other. Otherwise they agree.
+This gives $\delta$ and the stated marginals, with the remaining mass
+$\eps/3$ at zero. \Lref{lem:clip} gives the formula for $\Psi_\rho$.
+Apply the first assertion to the retained pair at $s_\rho(A)$, whose
+larger entry is at least $p'-s_\rho(A)$.
+\end{proof}
+
+\begin{lemma}[Vanishing excess mass]\label{lem:smallw}
+Along any sequence with $w\to0$,
+$\liminf_{\eps\downarrow0}(V_A-wL)\ge0$.
+\end{lemma}
+\begin{proof}
+For $A\ge J$ this follows from nonnegativity. Along the remaining
+indices $A=j(p-w,q)\to J$. For a minimizing $s$ on the right in
+\Tref{th:block}, \Lref{lem:stability} gives $s\ge w-O_p(\eps)$.
+By the estimate in Corollary~\ref{cor:labels},
+\[
+ T_\delta(s)\ge sL+s\log s-O(s+\eps L)
+\]
+uniformly in $s$ as $\eps\downarrow0$. Pass to a subsequence on which
+$s$ converges. If its limit is positive, the excess over $wL$ tends
+to infinity. If $s\to0$, $\Psi_\rho(s)\to J$, $s\log s\to0$ and
+$(s-w)L\ge-O_p(\eps L)$. Subtracting $A$ proves the result on every
+such subsequence.
+\end{proof}
+
+\subsection{Near-minimizers must retain the paired masses}
+
+Pass now to a sequence with $w\to w_*>0$. Then $A=j(p-w,q)$
+eventually. It suffices by \Lref{lem:redirect} to examine lifts with
+$\scost\le A$ and $\sigma\le wL+O_p(1)$, including realizations
+approximating the infimum with error tending to zero. No attainment
+hypothesis is needed.
+
+Decode a sign $M_i$ as plus for $h_i\ge1/2$ and minus otherwise,
+where $h_i$ is the conditional probability of an outgoing plus.
+Partition the states by $(M_i,M_{\theta i})$ as follows.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Class & $\mathcal C$ & $\mathcal U$ & $\mathcal V$ & $\mathcal E$\\
+\midrule
+Signs & $(+,+)$ & $(+,-)$ & $(-,+)$ & $(-,-)$\\
+$\pi$-mass & $c$ & $u$ & $v$ & $1-c-u-v$\\
+$\nu$-mass & $c$ & $v$ & $u$ & $1-c-u-v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $G$ be the plus edges entirely in $\mathcal C$ and $H$ the plus
+edges with just one endpoint there. Write $g=F(G)$, $b'=F(H)$ and
+$d=F(\mathcal C,\mathcal C^c)=F(\mathcal C^c,\mathcal C)$, the last
+equality by stationarity.
+
+\begin{lemma}[Concentration on the excess class]\label{lem:excess}
+With the preceding choices,
+\begin{align*}
+ c&\ge w-O_p(\eps),&
+ g&=c-d+O(\eps),& b'&=2d+O(\eps),\\
+ c&=w+O_p(1/L),& d&=O_p(1/L),&
+ F^\dagger(G\cup H)&=O(\eps).
+\end{align*}
+Moreover $u\to p-w_*$, $v\to q$,
+$\scost-j(u,v)\to0$ and
+$\|\pi|_{\mathcal C}-\nu|_{\mathcal C}\|_1\to0$ for the unnormalized
+restrictions.
+\end{lemma}
+\begin{proof}
+Thresholding $h_i$ minimizes the binary error given the state.
+Predicting with the past plus indicator is an independent randomized
+alternative with error $\delta_+\le2\eps$. Hence the threshold error for
+the outgoing indicator is at most $\delta_+$ and for the incoming
+indicator at most $2\delta_+$ by a union bound. Counting a stay as an
+error adds at most $\eps/3$ on each side. Thus $c+u=p+O(\eps)$
+and $v\le q+O(\eps)$. The snapshot table gives
+$\scost\ge j(u,v)$, so \Lref{lem:stability} yields $c\ge w-O_p(\eps)$.
+
+Every omitted non-plus edge at a $\mathcal C$ endpoint is an error.
+Since $\theta\mathcal C=\mathcal C$, reflected plus edges there are
+minus edges at a plus prediction. This proves the estimates for
+$g,b'$ and $F^\dagger(G\cup H)$. By \eqref{eq:binary},
+\[
+ \scost+\sigma\ge(g+b')L-O_p(1)=(c+d)L-O_p(1).
+\]
+The assumed upper bound and $\scost\le J$ give the estimates for
+$c$ and $d$. Thus $u\to p-w_*\ge q$. Any subsequential limit of
+$v$ smaller than $q$ would give a strictly larger charge than
+$j(p-w_*,q)$ by monotonicity, also when $p-w_*=q$. This proves the
+remaining mass limits and $\scost-j(u,v)\to0$.
+
+The difference $\scost-j(u,v)$ is the sum of conditional snapshot divergences
+weighted by class masses. On $\mathcal C$ the two total masses agree
+and tend to $w_*>0$. The norm estimate in \Lref{lem:info} applied to
+the conditional laws proves the last assertion.
+\end{proof}
+
+For a set of edges $S'$ denote its directed contribution by
+$D_{S'}=\sum_{S'} F_{ij}\log(F_{ij}/F^\dagger_{ij})$. It can be
+negative on a subset.
+
+\begin{lemma}[Edges outside the interior plus set]\label{lem:outside}
+Along this sequence
+\[
+ D_H\ge b'L-o(1),\qquad
+ D_{(G\cup H)^c}\ge\scost-o(1).
+\]
+\end{lemma}
+\begin{proof}
+Log-sum on $H$ gives $b'L+b'\log(b'/C)$ as a lower bound for some
+fixed $C>0$, and $b'\to0$. In the complement of $G\cup H$ group
+edges by their starting class. On $\mathcal U,\mathcal V$ the forward
+row masses equal $u,v$ up to $o(1)$ because only crossing edges are
+removed. The reverse masses equal $v,u$ up to $o(1)$ by
+\Lref{lem:excess}. Both limits are positive. Log-sum gives at least
+$j(u,v)-o(1)$. The remaining forward mass tends to zero, and contributes
+at least $z\log z$ for its mass $z$ since the reverse mass is at most
+one. Apply \Lref{lem:excess} again.
+\end{proof}
+
+\subsection{A path test within the excess class}
+
+\begin{lemma}[Alternating readings]\label{lem:word}
+The probability $W_n$ of the increment word $+(-+)^n$ satisfies
+\[
+ W_n=(1-\eps)^{n+1}p^{n+1}(\eps/3)^n+O_n(\eps^{n+1})
+\]
+as $\eps\downarrow0$ at fixed integer $n\ge1$.
+\end{lemma}
+\begin{proof}
+Every one of the $2n$ changes needs an incident refresh. Each refresh
+covers at most two changes. With only $n$ refreshes all must cover two,
+so the first is at step two, and continuing forces precisely the even
+steps. This leaves $n+1$ independent plus signs and requires $n$ uniform
+refresh increments to be minus. The other flag patterns have total
+probability at most $2^{2n+1}\eps^{n+1}$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\foreach \i in {0,...,7}{\fill[ink] (1.4*\i,0) circle (2pt);}
+\foreach \i in {0,2,4,6}{\draw[flow] (1.4*\i+.09,0)--node[above,note] {$+$}(1.4*\i+1.31,0);}
+\foreach \i in {1,3,5}{
+\draw[flow,rust] (1.4*\i+.09,0)--node[above,note] {$-$}(1.4*\i+1.31,0);
+\node[below,font=\small,text=rust] at (1.4*\i+.7,-.08) {refresh};}
+\end{tikzpicture}
+\caption{With seven alternating increments the only three-refresh pattern
+has refreshes at steps two, four and six. The auxiliary path alternates
+forward plus flows and trimmed reflected flows.}\label{fig:alternate}
+\end{figure}
+
+\begin{lemma}[Trimmed reflected flows]\label{lem:trim}
+Let $P'=F\one_G$ and $R_{ij}=P'_{\theta j,\theta i}$. There is
+$0\le R'\le R$ with both marginals bounded by $\pi|_{\mathcal C}$ and
+deleted mass $o(1)$. Start with $\pi|_{\mathcal C}$ and alternate
+$P'_{ij}/\pi_i$ and $R'_{ij}/\pi_i$ for $2n+1$ steps, beginning and
+ending with $P'$. The surviving path mass $m_n$ tends to $w_*$ at
+each fixed $n$. At every even step the edge marginal $R_l$ of the
+surviving paths satisfies $R_l\le R'$ and has mass $m_n$.
+\end{lemma}
+\begin{proof}
+Both marginals of $P'$ are bounded by $\pi|_{\mathcal C}$ and those
+of $R$ by $\nu|_{\mathcal C}$. Delete excess from rows first, then
+columns. This cannot reintroduce a row excess and costs at most
+$2\|\pi|_{\mathcal C}-\nu|_{\mathcal C}\|_1=o(1)$. Each kernel is
+substochastic and preserves domination of intermediate measures by
+$\pi|_{\mathcal C}$. At any step the loss is therefore bounded by the
+loss starting from the full restriction, at most $c-g+o(1)=o(1)$.
+This proves the mass limit. Restriction to paths surviving the remaining
+steps can only decrease each edge mass, giving the last assertion.
+\end{proof}
+
+\begin{lemma}[Interior cost]\label{lem:interior}
+One has
+\[
+ \liminf_{\eps\downarrow0}(D_G-gL)\ge w_*\log(3/p)
+\]
+along the specified sequence.
+\end{lemma}
+\begin{proof}
+Reflection gives $D_G-gL=\sum R_{ij}\log(\eps R_{ij}/F_{ij})$.
+The support of $R$ consists of minus edges within $\mathcal C$ and
+has true forward mass $O(\eps)$ by the prediction error. Finite edge
+divergence ensures the relevant forward entries are positive.
+
+On each surviving path of \Lref{lem:trim} the ratio of true path
+weight to auxiliary weight is the product of $F_{ij}/R'_{ij}$ at
+the even steps. These are paths with the prescribed alternating word.
+Their total true weight is bounded by $W_n$. Jensen's inequality
+under the normalized auxiliary law gives
+\[
+ \sum_{l=1}^n\sum_{ij}(R_l)_{ij}\log\frac{\eps R'_{ij}}{F_{ij}}
+ \ge m_n\log\frac{\eps^n m_n}{W_n}.
+\]
+Each inner sum is at most $D_G-gL+o(1)$. Indeed replace $R'$ by
+$R$ inside the logarithm and restore the missing measure $Z=R-R_l$
+of mass $z=g-m_n=o(1)$. By log-sum its contribution is at least
+\[
+ \sum_{ij}Z_{ij}\log\frac{\eps Z_{ij}}{F_{ij}}
+ \ge z\log\frac{\eps z}{F(\operatorname{supp}R)}
+ \ge z\log(z/C)
+\]
+for a constant $C>0$. This tends to zero. Retaining $\eps$ inside
+the logarithm is important since the missing mass need not be $o(1/L)$.
+
+Divide by $n$ and let $\eps\downarrow0$ at fixed $n$. By
+Lemmas~\ref{lem:word} and~\ref{lem:trim} the lower limit is at least
+\[
+ w_*\log(3/p)+\frac{w_*}{n}\log(w_*/p).
+\]
+Now let $n\to\infty$ to obtain the claim.
+\end{proof}
+
+\begin{proposition}[Uniform additive asymptotics]\label{prop:uniform}
+Equation~\eqref{eq:mainC} holds.
+\end{proposition}
+\begin{proof}
+Add Lemmas~\ref{lem:outside} and~\ref{lem:interior}, subtract the
+snapshot cost, and use
+$g+b'=c+d+O(\eps)\ge w-O_p(\eps)$ from \Lref{lem:excess}.
+The lower limit of $\sigma-wL$ is at least $w_*\log(3/p)$.
+This applies to arbitrarily close approximations to $V_A$.
+Every sequence of budgets has a subsequence with $w$ convergent.
+For limit zero use \Lref{lem:smallw}. Thus a sequence violating
+the uniform lower estimate is impossible. \Lref{lem:redirect} gives
+the matching uniform upper estimate.
+\end{proof}

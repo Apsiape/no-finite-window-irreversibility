@@ -1,0 +1,190 @@
+\section{The same window divergences allow different hidden rates}\label{sec:streams}
+
+To prove \Tref{th:profile}, we first tune a Markov chain of increments
+so that its reversal divergence is exactly linear despite long runs of
+unchanged increments. We then interleave independent copies. This
+changes the amount of predictable information at a cut while preserving
+the divergence at every length. A pair of queues attains the visible
+rate, and a separate construction gives strict positivity.
+
+\subsection{A stationary increment process with exactly linear divergence}
+
+\begin{definition}[One stream]\label{def:stream}
+Use the increment alphabet $\{+,-,0\}=\{1,-1,0\}$ on the triangle.
+Fix $\lambda=(a,b,c)$ with $a>b>0$, $c=1-a-b>0$, and set
+$r=a/b$, $B=(a-b)\log r$. For integer $N$ sufficiently large set
+\[
+ h=\frac1{2N-1},\quad y=\frac{h(a-b)}{r^N-1},\quad
+ x=r^N y,\quad z=bh-y .
+\]
+Take a symmetric table $H$ with row sums $\lambda$ and
+$H_{+,0}=x$, $H_{-,0}=y$, $H_{+,-}=z$. Its diagonals are determined by
+subtraction. A stream is the stationary chain with
+$P_{ij}=H_{ij}/\lambda_i$.
+\end{definition}
+
+\begin{lemma}[Tuning the rare comparisons]\label{lem:tune}
+All entries of $P$ are positive for sufficiently large $N$. A stream of
+length $m$ has divergence $mB$ against reversal of order and negation
+of every symbol. Its probability of change at one step is
+$2(x+y+z)=O_\lambda(1/N)$ as $N\to\infty$.
+\end{lemma}
+\begin{proof}
+Since $x-y=h(a-b)$, the two sign diagonals are $a(1-h),b(1-h)$.
+The third is $c-x-y>0$ eventually. Also $y/h\to0$ gives $z>0$.
+Symmetry of $H$ gives stationarity. The one-symbol divergence is $B$.
+For pairs, the two sign diagonals exchange, the two sign-change cells
+are each invariant and the cells involving zero compare $x$ with $y$
+twice. Thus the pair divergence equals
+\[
+ (a-b)(1-h)\log r+2(x-y)N\log r=2B .
+\]
+Both laws being compared are stationary Markov laws. The chain rule
+adds the same difference $2B-B$ at every further step. The change
+probability is the sum off the diagonal, with the stated order.
+\end{proof}
+
+\begin{definition}[Interleaving]\label{def:interleave}
+Use $k$ independent two-sided stationary streams, taking the next symbol
+of each in turn. Thus symbols a distance $k$ apart follow the same
+stream. Choose an independent uniform initial position and move by
+each successive symbol modulo three.
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.03cm,y=.93cm]
+\foreach \j/\col/\sym in {0/ink/u,1/sea/v,2/rust/w}{
+\foreach \i in {0,1,2}{
+\pgfmathtruncatemacro{\a}{\i+1}
+\node[vertex,minimum size=7mm,draw=\col,fill=\col!5] (t\j\i)
+ at (3*\i+\j,-\j) {$\sym_{\a}$};
+}
+\draw[flow,\col] (t\j0)--(t\j1);
+\draw[flow,\col] (t\j1)--(t\j2);
+}
+\foreach \i in {2.5,5.5}{\draw[dashed,ink!55] (\i,.55)--(\i,-2.55);}
+\node[note] at (1,-2.9) {block 1};
+\node[note] at (4,-2.9) {block 2};
+\node[note] at (7,-2.9) {block 3};
+\end{tikzpicture}
+\caption{Three independent streams, read from left to right. Each block
+contains one symbol from each stream. Reversing time permutes the rows
+and reverses and negates each row.}\label{fig:interleave}
+\end{figure}
+
+\begin{proposition}[Persistence at a prescribed slope]\label{prop:slope}
+The position process is stationary and $D_m=mB$ for all $m\ge1$.
+At fixed $k,\lambda$ and $A<kB$,
+\[
+ V_A\ \ge\ \frac{s_{\lambda^{\otimes k}}(A)}{k}\log N
+             -O_{A,k,\lambda}(1),\qquad N\to\infty,
+\]
+where the label reversal reverses and negates a $k$-tuple. The
+coefficient is strictly positive.
+\end{proposition}
+\begin{proof}
+A shift permutes streams and shifts one of them, preserving the law.
+Adding any partial sum to the independent uniform position leaves it
+uniform conditionally on all increments. A window is equivalent to
+one such position and its increment word. Reversing it permutes residue
+classes modulo $k$, reversing and negating the symbols in each. By
+independence the divergences in \Lref{lem:tune} add to $mB$, even for
+incomplete rounds.
+
+Use the $k$ successive increments as label. Their common distribution
+is $\lambda^{\otimes k}$ with divergence $kB$ under reversal. Two
+adjacent labels disagree with probability at most $2k(x+y+z)$ by a
+union bound. Apply Corollary~\ref{cor:labels}.
+\end{proof}
+
+\subsection{Two ways of storing a finite memory}
+
+\begin{lemma}[Past and future queues]\label{lem:queue}
+Suppose stationary triangle increments are Markov of order at most $k$,
+with independent uniform starting position and finite $D_{k+1}$. There
+exists a lift with
+\[
+ \scost=D_k,\qquad \sigma=D_{k+1}-D_k .
+\]
+For the interleaving this implies $V_A=B$ for $A\ge kB$.
+\end{lemma}
+\begin{proof}
+With equal probabilities store either the previous $k$ increments or
+the upcoming $k$ increments in chronological order. In both copies drop
+the oldest entry and append a symbol using the conditional law of the
+next increment given the queue. In the past copy move by the appended
+increment. In the future copy move by the dropped one. Stationarity of
+the queue word and independence of the uniform position give a stationary
+lift. Both copies produce the required increment process, shifted by
+$k$ steps relative to each other.
+
+Exchange copies and reverse and negate the queue at fixed position.
+Finite $D_{k+1}$ ensures that all occupied words have occupied partners.
+The snapshot divergence is $D_k$. Given the copy and the starting
+position, an edge is equivalent to a word of length $k+1$. The reversed
+edge encodes its reversed, negated word because the roles of appended
+and dropped symbols exchange. The new starting position is again uniform
+given that word. The edge divergence is therefore $D_{k+1}$, giving
+the rate by \Pref{prop:total}. For interleaved streams, the conditional
+law used above is the $P$-row of the dropped symbol. The rate is $B$,
+and $D_m\le A+mV_A$ forces $V_A\ge B$ on sending $m\to\infty$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[card] (aa) at (0,1.8) {$u_1,\ldots,u_k$};
+\node[card] (ab) at (7.1,1.8) {$u_2,\ldots,u_{k+1}$};
+\node[card] (ba) at (0,0) {$-u_k,\ldots,-u_1$};
+\node[card] (bb) at (7.1,0) {$-u_{k+1},\ldots,-u_2$};
+\draw[flow] (aa)--node[above,note] {move by $u_{k+1}$}(ab);
+\draw[flow] (bb)--node[below,note] {move by $-u_{k+1}$}(ba);
+\draw[pair,dashed] (aa)--node[left,note] {$\theta$}(ba);
+\draw[pair,dashed] (ab)--node[right,note] {$\theta$}(bb);
+\end{tikzpicture}
+\caption{The upper row stores the past. Reversal gives the lower row,
+which stores the future. Vertical partners have the same displayed
+position.}\label{fig:queues}
+\end{figure}
+
+\begin{proposition}[Strictly positive generators]\label{prop:positive}
+The interleaved position law has a realization on $3^{k+1}$ states
+with every transition positive. All entries may be rational for rational
+$\lambda$.
+\end{proposition}
+\begin{proof}
+Choose $0<k\eta\le\min_{ij}P_{ij}$. For $1\le t\le k$ set
+\[
+ E_t=(1-t\eta)I+t\eta\,\one\one^\tr/3.
+\]
+A probability row $v$ with coordinates larger than $t\eta/3$ is the
+mixture of the rows of $E_t$ with unique strictly positive weights
+\[
+ m_t(v)=\frac{v-t\eta\,\one^\tr/3}{1-t\eta}.
+\]
+Store a position and a tuple $u_1,\ldots,u_k$. Initially the position
+is uniform and the tuple entries are independent with rows
+$m_t(\lambda)$. These exist since $\lambda=\lambda P$.
+
+Draw increment $d$ from row $u_1$ of $E_1$ and move by $d$.
+For $t<k$ draw the new $u_t$ from $m_t(E_{t+1}(u_{t+1},\cdot))$,
+and the last from $m_k(P_{d,\cdot})$. Draw independently given the
+old tuple and $d$. All weights are positive since
+$(t+1)\eta/3>t\eta/3$. Every target position specifies one increment,
+so every state pair communicates in one step.
+
+Conditionally on the accumulated observations the independent tuple
+entries represent predictions for successive increments. Observing $d$
+affects only the first old entry. The updates shift the remaining
+predictive distributions one place to the left and place $P_{d,\cdot}$
+last, exactly as in the interleaving. This proves the word law by
+induction. Unconditionally the first $k-1$ new entries independently
+represent $\lambda$ and the last independently represents
+$\lambda P=\lambda$, by the affine formula for $m_t$. The new position
+is uniform independently of them. This proves stationarity. Rational
+$\eta$ gives the rational assertion.
+\end{proof}
+
+The positive chain in \Pref{prop:positive} is a realization of the law.
+It need not be the lift used in a cost bound. Some of its transition
+probabilities are exponentially small in $N$, so strict positivity
+alone does not give a logarithmic upper bound.

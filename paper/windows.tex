@@ -1,0 +1,212 @@
+\section{A delayed sign can hide an arbitrary rate}\label{sec:windows}
+
+We first compute the exact rate for finite memory when the allowance
+covers the asymmetry of one context. The delayed rules have symmetric
+contexts, so this calculation works even at zero allowance. A change
+of coordinates then gives strictly positive generating matrices.
+
+\begin{lemma}[Finite memory and reversal]\label{lem:memory}
+Let $P$ be a stationary order-$r$ chain on the observed alphabet,
+$r\ge1$, with strictly positive conditional probabilities. Then
+\[
+ d_n=d_r+(n-r)(d_{r+1}-d_r)\quad(n\ge r),\qquad
+ V_A(P)=d_{r+1}-d_r\quad(A\ge d_r).
+\]
+\end{lemma}
+\begin{proof}
+Write $p(b\mid u)$ for the rule after context $u$. A word has mass
+equal to its first $r$-word probability times a product of
+conditionals. In its reversal the initial factor uses the reflected
+terminal context. The expected log ratio of the initial factors is
+$d_r$ by stationarity. Each remaining term, on a chronological
+$(r+1)$-word $x_0\cdots x_r$, is
+\[
+ \log\frac{p(x_r\mid x_0\cdots x_{r-1})}
+                {p(x_0\mid x_r\cdots x_1)}.
+\]
+Its mean is independent of location and equals $d_{r+1}-d_r$ by
+the case $n=r+1$. Thus the long-window bound of \Pref{prop:total}
+gives the lower estimate for all allowances.
+
+For attainment store the moving $r$-word, advancing by the ordinary
+shift and append rule. Reverse the stored word. If $r$ is odd, display
+its centre. For even $r$ take two equally weighted copies displaying
+the left and right central letters respectively, and exchange copies
+upon reversal. The reading is preserved, and the two outputs have the
+same law by translation. The snapshot divergence is $d_r$. An edge
+encodes an $(r+1)$-word together with the copy, and its reversed edge
+encodes the reflected word in the partner copy. The copy weights cancel,
+so the edge divergence is $d_{r+1}$. Subtract the snapshot term.
+\end{proof}
+
+Thus for an order-$k$ chain with strictly positive conditional
+probabilities the population increment $d_m-d_{m-1}$ is constant
+from $m=k+1$. For every order $k\ge3$ the second law of
+\Pref{prop:delay} below has a different increment at $m=k$.
+Rold\'an and Parrondo use the same increments, with index $m$ for
+words of $m$ readings, in two passages. Their Letter states the
+equality from $d_{k+1}$ \cite[p.~2, after Eq.~(6)]{RPL}. In the arXiv
+version of their later paper the sentence for an order-$k$ chain reads
+\textquotedblleft the limit is reached for $m=k$\textquotedblright\
+\cite[arXiv:1201.5613v1, p.~6, after Eq.~(29)]{RP}, while first-order
+chains start at $m=2$ there. The two passages thus differ by one in
+indexing, and \Lref{lem:memory} agrees with the first. The equality
+concerns population increments. It applies to plug-in frequencies
+only in the infinite-data limit at each fixed length, and finite
+empirical counts need not yield equal increments.
+
+\begin{definition}[Two delayed rules]\label{def:delay}
+For a prescribed window $k\ge1$, let $r=\max(k,3)$ and take a rational
+$0<t<1$. After $r$ signs $a,u_1,\ldots,u_{r-1}$, draw $b\in\{-1,1\}$
+with one of the two rules
+\begin{equation}\label{eq:delay}
+ p_0(b\mid a,u)=\frac{1+tab}{2},\qquad
+ p_1(b\mid a,u)=\frac{1+tabu_1}{2},\qquad
+ c_t=\frac{t}{2}\log\frac{1+t}{1-t}.
+\end{equation}
+We denote their stationary laws by $P^0,P^1$.
+\end{definition}
+
+\begin{proposition}[The first differing word]\label{prop:delay}
+Both laws have exact order $r$, and both are fair product through
+length $r$. They differ at $r+1$. For all $n\ge1$ and all $A\ge0$,
+\[
+ d_n(P^0)=0,\qquad d_n(P^1)=(n-r)_+c_t,\qquad
+ V_A(P^0)=0,\qquad V_A(P^1)=c_t .
+\]
+Here $x_+=\max(x,0)$.
+\end{proposition}
+\begin{proof}
+Summing either rule over the discarded letter $a$ gives one, so
+the uniform context distribution is invariant. Every context can
+reach every other in $r$ steps. The rules depend on the oldest sign
+and differ when $u_1=-1$. Reflection preserves $ab$ and replaces
+$u_1$ by $u_{r-1}$. In the first rule the log ratio vanishes.
+In the second the two interior letters disagree half the time.
+On such a context $abu_1$ has mean $t$ and the log ratio equals
+$abu_1\log((1+t)/(1-t))$. Otherwise the ratio is one. This gives
+$d_{r+1}=c_t$ for the second rule. Apply \Lref{lem:memory} with $d_r=0$.
+In particular the second law has zero increment at length $r$ and
+positive increment $c_t$ at $r+1$.
+\end{proof}
+
+For a stationary binary law all triples already have reversal symmetry.
+Indeed stationarity of the pairs $00$ and $11$ equates the probabilities
+of $001$ and $100$, and of $011$ and $110$, respectively. All other
+triples are palindromes. The two different interior indices in
+\eqref{eq:delay} become available at length four. Arola-Fern\'andez
+and Lacasa \cite[Sec.~III.A]{AL} prove this obstruction for the word
+frequencies of binary time series. Ryabko and Monarev
+\cite[Sec.~3.3, Thm.~3]{RM} construct binary chains of order $k$,
+the two-faced processes, whose words through length $k$ are uniform
+while their entropy rate can be far below one bit. Ryabko \cite[Thm.~1(i)]{Ry}
+shows that their $k$-blocks are exactly uniform from a uniform start. The
+delayed pair adds equal sorted conditional lists, a comparison of
+reversal costs and positive realizations.
+
+\begin{lemma}[Guessing adjacent words]\label{lem:guess}
+Given any $h$ preceding letters, the sorted list of probabilities
+of the next $m$ letters is the same for both rules and their reverses,
+for all $h\ge0$ and $m\ge1$.
+\end{lemma}
+\begin{proof}
+The first $\min(m,(r-h)_+)$ letters are independent fair signs
+because the context is uniform. After that, multiply a prescribed
+function of the current context by an independent sign of mean $t$.
+This produces exactly the given conditional probabilities. For each
+fixed past, the map from the initial fair signs and successive biased
+signs to the output word is bijective, by recovering each multiplier
+in order. Reversal preserves the uniform context and simply replaces
+the interior index in the second rule. All four lists are therefore
+permutations of the same product probabilities.
+\end{proof}
+
+\begin{lemma}[Positive generators]\label{lem:smooth}
+Every strictly positive rational order-$r$ rule on a finite alphabet
+has a stationary generator with strictly positive rational transition
+matrix and a deterministic observation.
+\end{lemma}
+\begin{proof}
+For $r=1$ the rule itself is a strictly positive generator. Let $r\ge2$,
+let $K$ be the transition matrix on $r$-words and display the last
+letter. Write $U=\one\one^\tr/|\mathcal Y|$ on one coordinate and
+$p_{\min}$ for the least conditional probability of the rule.
+For rational $0<\eta<1$ take
+\[
+ T_i=(1-\eta^i)I+\eta^i U\quad(1\le i<r),\qquad T_r=I,\qquad
+ T=\bigotimes_{i=1}^r T_i .
+\]
+The matrix $T^{-1}KT$ has row sums one and invariant row $\pi T$.
+The observation projectors commute with $T$, and $T\one=\one$, so
+the factors cancel in each word probability. The unique invariant
+row of $K$ is positive and rational by irreducibility and elimination.
+
+For contexts $x,y$ the transformed entry is
+\[
+ \sum_{z:z_r=x_r}(T^{-1})_{xz}\,p(y_r\mid z)
+                         \prod_{i<r}T_i(z_{i+1},y_i).
+\]
+The $z=x$ term is positive. Let $z\ne x$ change the letters with
+indices in a nonempty set $E\subseteq\{1,\ldots,r-1\}$. Since
+$T_j^{-1}=(I-\eta^jU)/(1-\eta^j)$, a changed letter $j$ multiplies the
+inverse factor by $(\eta^j/|\mathcal Y|)/(1-\eta^j/|\mathcal Y|)$
+relative to the diagonal. For $j\ge2$ it also changes the factor
+$T_{j-1}(z_j,y_{j-1})$, by a ratio at most $|\mathcal Y|\eta^{-(j-1)}$.
+Distinct changes affect distinct slots, so each changed letter
+contributes a factor at most $2\eta$, as $\eta^j/|\mathcal Y|\le1/2$.
+The conditional ratio is at most
+$1/p_{\min}$. There are $(|\mathcal Y|-1)^{|E|}$ words $z$ for each $E$.
+The other terms therefore have total absolute value at most
+\[
+ \frac{(1+2(|\mathcal Y|-1)\eta)^{r-1}-1}{p_{\min}}
+\]
+times the positive term. Choose a rational $\eta$ with
+\[
+ 0<\eta\le\frac{p_{\min}}{4(r-1)(|\mathcal Y|-1)} .
+\]
+The factor is then at most $(e^{p_{\min}/2}-1)/p_{\min}<1$, since
+$e^{y/2}-1<y$ for $0<y\le1$. This gives strict positivity throughout.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{th:windows}]
+Take $t=(2^j-1)/(2^j+1)$ for a positive integer $j$. Then
+$c_t=tj\log(2)/2$ exceeds $M$ for large $j$. Combine
+\Pref{prop:delay} and Lemmas~\ref{lem:guess} and~\ref{lem:smooth}.
+The positive realization need not be the centred lift attaining the
+rate. For the alternative with arbitrary spacings use
+\Pref{prop:sparse} in Appendix~\ref{sec:sparse}.
+\end{proof}
+
+\begin{corollary}[No universal finite stopping rule]\label{cor:stop}
+Fix an allowance and a finite absolute tolerance $\tau\ge0$.
+No deterministic procedure querying exact laws of finite windows,
+even adaptively, can always halt and approximate $V_A$ to within
+$\tau$ on the binary laws of finite cost with positive rational generators.
+\end{corollary}
+\begin{proof}
+Run the procedure on independent fair signs, of cost zero. If it stops,
+take $k$ at least one and at least its largest queried length. The
+second rule with $c_t>2\tau$ gives the same answers, hence the same
+queries and output. The two allowed output intervals are disjoint.
+The same proof covers queries at finitely many times by using the
+largest span in readings.
+\end{proof}
+
+\begin{lemma}[A known dimension gives a finite horizon]\label{lem:span}
+Two laws with realizations of at most $d$ states each coincide if their
+probabilities agree at length $2d-1$.
+\end{lemma}
+\begin{proof}
+Write a word probability as $\pi M_{y_1}\cdots M_{y_n}\one$ with
+$M_y=\diag(\one_{\{f=y\}})K$. For the difference take a direct sum
+of the matrices with signed starting row in dimension $D\le2d$.
+The span of rows reached by words of length at most $j$ starts in
+dimension one, and equality of consecutive spans makes it invariant
+under every letter. It stabilizes by $D-1$. Agreement at the stated
+length implies agreement at all shorter lengths by marginalization.
+Thus the terminal column annihilates the stabilized span.
+\end{proof}
+
+This horizon identifies the law within a known dimension bound.
+Computing the least rate still involves all allowed realizations
+of that law, including ones larger than the generating chain.

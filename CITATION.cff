@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT. Zenodo DOIs reserved; deposit pending.
+title: "No finite window determines how irreversible a hidden process must be: Inference from stationary records without a bound on the number of hidden states"
+version: 1.0.0
+doi: "10.5281/zenodo.25502521"
+date-released: '2026-12-21'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25502522"
+    description: Version 1.0.0
+keywords: ["entropy production", "hidden Markov models", "time reversal", "irreversibility", "stochastic thermodynamics", "hidden states", "inference from records"]
+abstract: "How irreversible must a hidden process be to produce an observed record? Suppose we know the exact probabilities of all strings of readings up to some length. However long that window is, two stationary binary records can agree on every probability in that window and require arbitrarily different rates of hidden irreversibility. We minimize the hidden path divergence per step over finite stationary Markov chains with a deterministic observation and a reversal that preserves each reading. We bound how much asymmetry one stationary snapshot may carry. In a separate three-symbol construction, at any fixed finite allowance, identical relative entropies against reversal at every length can still conceal an unbounded gap. For a record with a finite realization and a finite allowance, the full law determines the least rate through a variational formula using scores of visible words and constants computable in advance. Without a common bound on the number of hidden states, and for any prescribed finite absolute error, no deterministic procedure using only exact window probabilities can always stop after finitely many queries within that error. For persistent motion on a triangle we find the snapshot allowance at which the required rate drops from divergent to vanishing as persistence grows. In continuous time with ordinary reversal, six states reproduce a binary sensor record more cheaply than any five."
