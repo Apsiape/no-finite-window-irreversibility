@@ -2,9 +2,7 @@
 
 ## Inference from stationary records without a bound on the number of hidden states
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. Archive DOI (all versions, reserved): [10.5281/zenodo.25502521](https://doi.org/10.5281/zenodo.25502521); version 1.0.0 (reserved): [10.5281/zenodo.25502522](https://doi.org/10.5281/zenodo.25502522).
-
-**Archive status.** Both DOIs are reserved. The Zenodo deposit is delayed by a repeated upload failure and will be published with exactly these files. Until then the DOIs do not resolve, and this repository is the public copy.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.25502521) (all versions); version 1.0.0: [10.5281/zenodo.25502522](https://doi.org/10.5281/zenodo.25502522). The archive holds exactly the files in `paper/`.
 
 ## Abstract
 
@@ -45,6 +43,6 @@ The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work; t
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *No finite window determines how irreversible a hidden process must be: Inference from stationary records without a bound on the number of hidden states*. Version 1.0.0. Zenodo (reserved). https://doi.org/10.5281/zenodo.25502522. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *No finite window determines how irreversible a hidden process must be: Inference from stationary records without a bound on the number of hidden states*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25502522. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the replay programs under MIT. [Licensing details](RIGHTS.md)
