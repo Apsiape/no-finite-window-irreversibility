@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: |-
-  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT.
-title: "No finite window determines how irreversible a hidden process must be: Inference from stationary records without a bound on the number of hidden states"
-version: 1.0.0
+  Preprint. Version 1.1.0. Text: CC BY 4.0. Programs: MIT.
+title: "Snapshot asymmetry and the least rate of hidden irreversibility"
+version: 1.1.0
 doi: "10.5281/zenodo.25502521"
-date-released: '2026-12-21'
+date-released: '2026-12-24'
 license: CC-BY-4.0
 authors:
   - family-names: Douglas
@@ -15,7 +15,7 @@ authors:
     orcid: https://orcid.org/0009-0005-6534-1118
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25502522"
-    description: Version 1.0.0
+    value: "10.5281/zenodo.25605072"
+    description: Version 1.1.0
 keywords: ["entropy production", "hidden Markov models", "time reversal", "irreversibility", "stochastic thermodynamics", "hidden states", "inference from records"]
-abstract: "How irreversible must a hidden process be to produce an observed record? Suppose we know the exact probabilities of all strings of readings up to some length. However long that window is, two stationary binary records can agree on every probability in that window and require arbitrarily different rates of hidden irreversibility. We minimize the hidden path divergence per step over finite stationary Markov chains with a deterministic observation and a reversal that preserves each reading. We bound how much asymmetry one stationary snapshot may carry. In a separate three-symbol construction, at any fixed finite allowance, identical relative entropies against reversal at every length can still conceal an unbounded gap. For a record with a finite realization and a finite allowance, the full law determines the least rate through a variational formula using scores of visible words and constants computable in advance. Without a common bound on the number of hidden states, and for any prescribed finite absolute error, no deterministic procedure using only exact window probabilities can always stop after finitely many queries within that error. For persistent motion on a triangle we find the snapshot allowance at which the required rate drops from divergent to vanishing as persistence grows. In continuous time with ordinary reversal, six states reproduce a binary sensor record more cheaply than any five."
+abstract: "Fathi (18 December 2026, doi:10.5281/zenodo.25390235) showed that a reversible record of transition marks can match a fair coin through any finite length yet require arbitrarily high dissipation when reversal fixes every hidden state. Anonymous (28 October 2026, doi:10.5281/zenodo.23721621) showed that a smallest exact model can overstate the least dissipation. We minimize the path divergence rate over finite Markov chains, allowing reversal to exchange states with the same reading. We bound the asymmetry of a stationary snapshot. Two binary laws can agree through any prescribed length and require rates arbitrarily far apart, simultaneously for every snapshot allowance. At any fixed finite allowance, three-symbol laws can have identical reversal divergences at every length and an unbounded gap in rates. A variational formula recovers the least rate from word probabilities and computable constants. Without a state bound, no deterministic procedure using exact window queries can always halt and estimate the rate to a prescribed finite accuracy. For persistent motion on a triangle we find the threshold between divergent and vanishing rates as persistence grows. In continuous time with ordinary reversal, six states can beat every five-state fit to the same binary record with correlated dwell times."

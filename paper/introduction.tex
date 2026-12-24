@@ -1,13 +1,23 @@
-\section{Short records can hide an arbitrarily strong arrow of time}\label{sec:intro}
+\section{What changes when hidden states can reverse?}\label{sec:intro}
 
-Suppose a sensor reports a plus or a minus at every tick. We know the
-probability of every string of a million readings, and every one has
-the probability it would have for fair, independent coin tosses. How
-irreversible must the process inside the sensor be? Fair independent
-tosses reproduce these data at no cost. What could the rest of the law
-force? Among full stationary laws extending these probabilities, the
-least compatible rate can be zero or arbitrarily large, even if the
-sensor is driven by a finite Markov chain with every transition possible.
+Suppose every string of a million readings has exactly the probability
+it would have for a fair coin. Independent tosses cost nothing.
+Fathi showed on 18 December 2026
+(\href{https://doi.org/10.5281/zenodo.25390235}{doi:10.5281/zenodo.25390235},
+\cite[Thms.~10--11]{FathiV2}) that the same window can come from a
+reversible record requiring arbitrarily large dissipation when reversal
+fixes each hidden state. In continuous time, Anonymous showed on
+28 October 2026
+(\href{https://doi.org/10.5281/zenodo.23721621}{doi:10.5281/zenodo.23721621},
+\cite[Thm.~1]{Anon}) that even a smallest model of the entire record
+can overstate the least dissipation.
+
+What if reversal can exchange two hidden states that give the same
+reading? Every finitely realized reversible display then admits zero
+cost, even at zero snapshot allowance (\Pref{prop:total}).
+The large cost in our binary example comes from a direction of time
+that becomes visible in longer words. No choice of reversal can
+remove it.
 
 Comparing a record with its time reverse gives a lower bound on
 irreversibility when the underlying transitions cannot be seen.
@@ -140,10 +150,13 @@ Known hidden count & Observed probabilities constrain a fit at that count. &
 Ehrich \cite[Sec.~4]{Ehrich}\\[4pt]
 Exact law, continuous time & Finite observable tests with penalties characterize optimal costs. &
 Aznagulov \cite[Thms.~B--C]{Az}\\[4pt]
-All short words, unknown count & The error in the least rate can be unbounded. & This paper, A\\[4pt]
-Full law, discrete time & Affine tests with computable constants recover the infimum. & This paper, B\\[4pt]
+Binary laws of rank $d\ge2$ & Length $2d-2$ tests reversal symmetry. & He \cite[Lem.~2.1]{He}\\[4pt]
+Fair window, time-even states & Reversible mark laws can have arbitrarily large minimum cost. & Fathi \cite[Thms.~10--11]{FathiV2}\\[4pt]
+Short words, free reversal & One binary pair gives an arbitrarily large gap at every allowance. & This paper, A\\[4pt]
+Full law, finite lifts & Word scores with computable constants recover the rate at finite allowance. & This paper, B\\[4pt]
 All reversal divergences & Identical divergences at every length allow unbounded rates at fixed allowance. & This paper, C\\[4pt]
 One persistent record, varying allowance & Visible divergences per step stay bounded while the least rate diverges below a threshold allowance. & This paper, D\\[4pt]
+Alternating renewal law & Four states can beat every three-state fit. & Anonymous \cite[Thm.~1]{Anon}\\[4pt]
 Four-rate binary sensor & The restricted optimum is $U$. & Dobrynin and Stroujkova \cite[Eq.~(11)]{DS}\\[4pt]
 Same sensor law, general networks & For $\mu>s$, four and five states cost $U$. Six can beat $U$ for some records. & This paper, E\\
 \bottomrule
@@ -179,12 +192,36 @@ networks with a specified hidden count. Skinner and Dunkel
 \cite[Eqs.~(2)--(3)]{SD2} bound entropy production by its minimum over
 all Markov networks that reproduce chosen observed statistics. Here the
 statistics are the entire stationary law, and in discrete time the
-reversal is also optimized under a snapshot allowance. With a common dimension bound,
-a finite horizon for comparing two laws is classical
-\cite[p.~2]{Sch}. We recall the linear algebra in
-\Lref{lem:span}. The finite-window counterexamples have no common
-dimension bound as the window grows. In the
-other direction, Aznagulov \cite[Thms.~B--C, esp.~(B.5)]{Az}
+reversal is also optimized under a snapshot allowance. With at most $d$ states per law,
+length $2d-1$ suffices to compare two laws
+\cite[p.~2]{Sch} (\Lref{lem:span}). To compare one law of rank
+$d\ge2$ with its reverse, He \cite[Lem.~2.1, Thm.~3.1]{He} proves
+the sharp horizon $2d-2$. His binary examples agree with a reversible
+reference at any $2d-4$ distinct times. Our sparse pair adds an
+arbitrarily large gap in the least rate (\Pref{prop:sparse}).
+
+\paragraph{Windows and stopping.}
+Fathi's time-even mechanisms report marks on transitions and may
+use standard Borel state spaces \cite[Sec.~5]{FathiV3}.
+The fair-window theorem uses a strictly positive rational marked table.
+For any positive reversal-invariant window with matching end marginals,
+one can even prescribe an interior entropy rate and force arbitrarily
+large finite cost \cite[Thms.~10--11]{FathiV2,FathiV3}.
+Theorem~10 also rules out a decision from programs for exact word
+probabilities under a gap promise. Theorem~19 concerns when window
+minima approximate the full cost. Our Corollary~\ref{cor:stop}
+concerns any deterministic adaptive query rule, any finite absolute
+tolerance and the optimized reversal at each allowance.
+
+\paragraph{Recovering a cost from the law.}
+Fathi \cite[Prop.~5, Thms.~12, 13, 16]{FathiV3} obtains a limit of
+window minima, a promised test from a positive rational table and
+an equality criterion for the evidence rate at finite Markov order
+with reciprocal support. For a four-note process he gives separate
+formulas for finite and general mechanisms using forecast pairs
+\cite[Thm.~135]{FathiV3}. In \Tref{th:formula} we price snapshot
+asymmetry and score visible words at fixed component size before
+taking the infimum over sizes. Aznagulov \cite[Thms.~B--C, esp.~(B.5)]{Az}
 gives observable certificates and a state-price limit for continuous-time
 realizations, using penalties for the distance to target observations.
 Our discrete-time formula is affine in the observed probabilities at
@@ -195,7 +232,12 @@ convergent rational enclosures for each comparison constant.
 Skinner and Dunkel \cite[pp.~1--3]{SD} exploit waiting-time information
 to bound hidden entropy production. Aznagulov \cite[Prop.~11]{Az}
 exhibits cheaper realizations with extra phases for an alternating
-renewal process. For the sensor of Dobrynin and Stroujkova
+renewal process. Anonymous \cite[Thm.~1]{Anon} proves that three
+states are minimal for a binary alternating renewal family and gives a
+strictly cheaper four-state realization throughout that family.
+Our sensor has correlated successive dwells. For $\mu>s$ we determine
+the cost through five states and give six-state improvements with unbounded
+absolute savings. For the sensor of Dobrynin and Stroujkova
 \cite[Eqs.~(1)--(11), Secs.~S1--S2, S4--S6]{DS}, within the four-rate
 family the complete dwell distribution determines the path law
 \cite[(S1.15)]{DS}. Across general networks a fit to that distribution

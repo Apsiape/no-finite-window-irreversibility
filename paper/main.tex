@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
-\hypersetup{pdftitle={No finite window determines how irreversible a hidden process must be},
+\hypersetup{pdftitle={Snapshot asymmetry and the least rate of hidden irreversibility},
  pdfauthor={Seth Douglas and Nidhal Mghirbi}}
 \setcounter{tocdepth}{1}
 \setlength{\emergencystretch}{1.5em}
@@ -55,26 +55,37 @@
  card/.style={rectangle,rounded corners=2pt,draw=ink!60,fill=ink!4,minimum height=9mm,
  align=center,inner xsep=7pt,inner ysep=5pt,font=\small},
  note/.style={font=\small,text=ink}, accent/.style={draw=rust,thick}}
-\title{No finite window determines how irreversible\\a hidden process must be\\[.3em]
-\small Inference from stationary records without a bound on the number of hidden states}
+\title{Snapshot asymmetry and the least rate\\of hidden irreversibility}
 \author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
-\date{December 2026}
+\date{24 December 2026}
 \begin{document}
-\maketitle
+\makeatletter
+{\centering
+  {\LARGE\@title\par}\medskip
+  {\large\@author\par}\smallskip
+  \@date\par}
+\makeatother
+\renewenvironment{abstract}
+  {\par\medskip\small{\centering\bfseries\abstractname\par}\smallskip\noindent\ignorespaces}
+  {\par}
 \begin{abstract}
-How irreversible must a hidden process be to produce an observed record? Suppose we know the exact probabilities of all strings of readings up to some length. However long that window is, two stationary binary records can agree on every probability in that window and require arbitrarily different rates of hidden irreversibility. We minimize the hidden path divergence per step over finite stationary Markov chains with a deterministic observation and a reversal that preserves each reading. We bound how much asymmetry one stationary snapshot may carry. In a separate three-symbol construction, at any fixed finite allowance, identical relative entropies against reversal at every length can still conceal an unbounded gap. For a record with a finite realization and a finite allowance, the full law determines the least rate through a variational formula using scores of visible words and constants computable in advance. Without a common bound on the number of hidden states, and for any prescribed finite absolute error, no deterministic procedure using only exact window probabilities can always stop after finitely many queries within that error. For persistent motion on a triangle we find the snapshot allowance at which the required rate drops from divergent to vanishing as persistence grows. In continuous time with ordinary reversal, six states reproduce a binary sensor record more cheaply than any five.
+Fathi (18 December 2026, \href{https://doi.org/10.5281/zenodo.25390235}{doi:10.5281/zenodo.25390235}) showed that a reversible record of transition marks can match a fair coin through any finite length yet require arbitrarily high dissipation when reversal fixes every hidden state. Anonymous (28 October 2026, \href{https://doi.org/10.5281/zenodo.23721621}{doi:10.5281/zenodo.23721621}) showed that a smallest exact model can overstate the least dissipation. We minimize the path divergence rate over finite Markov chains, allowing reversal to exchange states with the same reading. We bound the asymmetry of a stationary snapshot. Two binary laws can agree through any prescribed length and require rates arbitrarily far apart, simultaneously for every snapshot allowance. At any fixed finite allowance, three-symbol laws can have identical reversal divergences at every length and an unbounded gap in rates. A variational formula recovers the least rate from word probabilities and computable constants. Without a state bound, no deterministic procedure using exact window queries can always halt and estimate the rate to a prescribed finite accuracy. For persistent motion on a triangle we find the threshold between divergent and vanishing rates as persistence grows. In continuous time with ordinary reversal, six states can beat every five-state fit to the same binary record with correlated dwell times.
 \end{abstract}
 \begin{center}\small
 The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work.
 The authors take responsibility for every claim (see How this work was done).\\[2pt]
-Archive and programs: \href{https://doi.org/10.5281/zenodo.25502521}{doi:10.5281/zenodo.25502521}.\\
-First deposited there on \mbox{21~December~2026}.
+Archive and programs at \href{https://doi.org/10.5281/zenodo.25502521}{doi:10.5281/zenodo.25502521}.\\
+This version was deposited on 24 December 2026. The paper was first deposited on 21 December 2026.
 \end{center}
 \noindent{\small\textit{Keywords}\quad Hidden Markov processes, time reversal, relative entropy, entropy production\par
 \noindent\textit{2020 MSC}\quad 60G10, 60J10, 60J27, 94A17, 82C05\par}
-\par\medskip
-\clearpage
-{\small\tableofcontents}
+\begingroup
+\makeatletter
+\renewcommand*\l@part[2]{\addvspace{2pt}\@dottedtocline{0}{0pt}{1.7em}{\bfseries #1}{#2}}
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.7em}}
+\makeatother
+\small\setlength{\baselineskip}{11pt}\tableofcontents
+\endgroup
 \input{introduction}
 \input{setting}
 \input{results}
